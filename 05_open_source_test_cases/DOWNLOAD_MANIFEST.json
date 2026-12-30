@@ -1,0 +1,76 @@
+{
+  "datasets": [
+    {
+      "id": "WGDCAB_Case1_Varian",
+      "doi": "10.5281/zenodo.18375155",
+      "license": "CC-BY-4.0",
+      "url": "https://zenodo.org/api/records/18375155/files/TesCase1-Varian.zip/content",
+      "filename": "WGDCAB_Case1_Varian.zip",
+      "zip_bytes": 32222558,
+      "zip_sha256": "d5a59e493c61e1049efcb3bfb4d78405ffb6763f270f497603255941f62934d6"
+    },
+    {
+      "id": "WGDCAB_Case2_Varian",
+      "doi": "10.5281/zenodo.18454708",
+      "license": "CC-BY-4.0",
+      "url": "https://zenodo.org/api/records/18454708/files/TestCase2-Varian.zip/content",
+      "filename": "WGDCAB_Case2_Varian.zip",
+      "zip_bytes": 33546799,
+      "zip_sha256": "5fa42966fb8b128f01588a7e8778f2ba42ab902d431b4840208021dce37abd9e"
+    },
+    {
+      "id": "WGDCAB_Case3_Varian",
+      "doi": "10.5281/zenodo.18454898",
+      "license": "CC-BY-4.0",
+      "url": "https://zenodo.org/api/records/18454898/files/TestCase3-Varian.zip/content",
+      "filename": "WGDCAB_Case3_Varian.zip",
+      "zip_bytes": 30200102,
+      "zip_sha256": "e94d946046f533964e3f90490567f84a17862673c3708aa520fab90a135f4085"
+    },
+    {
+      "id": "WGDCAB_Case4_Varian",
+      "doi": "10.5281/zenodo.18455402",
+      "license": "CC-BY-4.0",
+      "url": "https://zenodo.org/api/records/18455402/files/Case-4-Varian.zip/content",
+      "filename": "WGDCAB_Case4_Varian.zip",
+      "zip_bytes": 39318583,
+      "zip_sha256": "c42c382efb767925c75168bb45e6aebb6e92d5d24495157602bd5e3184d6b229"
+    },
+    {
+      "id": "Cervical_IC_IS_Brachy_Robust",
+      "doi": "10.5281/zenodo.25458796",
+      "license": "MIT",
+      "url": "https://zenodo.org/api/records/25458796/files/cervical_IC-IS_brachy_robust_v1.0.0.zip/content",
+      "filename": "cervical_IC-IS_brachy_robust_v1.0.0.zip",
+      "zip_bytes": 1117347,
+      "zip_sha256": "0f088562c8cfb2f80f8a3b85d35141faf871e5f95f3287aa5b12ef3ba907a4fb"
+    },
+    {
+      "id": "CLRP_eb_gui_LDR_Prostate_Phantom_TestCase",
+      "doi": "github.com/clrp-code/eb_gui",
+      "license": "GNU AGPLv3 (local only)",
+      "url": "https://raw.githubusercontent.com/clrp-code/eb_gui/main/LDR_Prostate_Phantom_TestCase.zip",
+      "filename": "CLRP_eb_gui_Public/LDR_Prostate_Phantom_TestCase.zip",
+      "zip_bytes": 2088484,
+      "zip_sha256": "f2e5ca9e5a583e84b66f173141fc0c0c71c9a796aa6401b046c193422004e2e7"
+    },
+    {
+      "id": "CLRP_eb_gui_3by3by3seeds",
+      "doi": "github.com/clrp-code/eb_gui",
+      "license": "GNU AGPLv3 (local only)",
+      "url": "https://raw.githubusercontent.com/clrp-code/eb_gui/main/Example/3by3by3seeds.zip",
+      "filename": "CLRP_eb_gui_Public/3by3by3seeds.zip",
+      "zip_bytes": 1004654,
+      "zip_sha256": "2b003f1d0fe01133ec418905935f3775e001f86d456000b84ef69610bb345d6b"
+    },
+    {
+      "id": "CLRP_eb_gui_3x3x3CTimages",
+      "doi": "github.com/clrp-code/eb_gui",
+      "license": "GNU AGPLv3 (local only)",
+      "url": "https://raw.githubusercontent.com/clrp-code/eb_gui/main/Example/3x3x3CTimages.zip",
+      "filename": "CLRP_eb_gui_Public/3x3x3CTimages.zip",
+      "zip_bytes": 207559,
+      "zip_sha256": "de6722a58f41ef5c30569864d8bc0ecd421446ce6746fb703df2e1d1004f9436"
+    }
+  ]
+}

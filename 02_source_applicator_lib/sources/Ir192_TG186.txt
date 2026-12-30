@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: MIT
+# NON-CLINICAL RESEARCH & EDUCATIONAL GEOMETRY/DATA ONLY (ZERO-PHI)
+# ==============================================================================
+# topas_brachy — WG-MBDCA Generic Ir-192 HDR Source (Ir192_TG186)
+# References:
+#   - Ballester et al., Med. Phys. 42(6), 3048-3062 (2015), DOI:10.1118/1.4921020
+#   - Berumen et al., Brachytherapy 20(4), 911-921 (2021), DOI:10.1016/j.brachy.2020.12.007
+#   - Safigholi et al., Med. Phys. 50(3), 1928-1941 (2023), DOI:10.1002/mp.16176
+# Geometry Origin: Geometric center of active Ir-192 core (L = 3.5 mm), +Z = distal tip
+# ==============================================================================
+
+s:Ge/SourceCapsule/Type   = "Group"
+s:Ge/SourceCapsule/Parent = "World"
+
+# Capsule body: z in [-2.65, +1.85] mm
+s:Ge/TG186_CapsuleCylinder/Type         = "TsCylinder"
+s:Ge/TG186_CapsuleCylinder/Material     = "TG186CapsuleSteel"
+s:Ge/TG186_CapsuleCylinder/Parent       = "SourceCapsule"
+d:Ge/TG186_CapsuleCylinder/RMin         = 0. mm
+d:Ge/TG186_CapsuleCylinder/RMax         = 0.5 mm
+d:Ge/TG186_CapsuleCylinder/HL           = 2.25 mm
+d:Ge/TG186_CapsuleCylinder/SPhi         = 0. deg
+d:Ge/TG186_CapsuleCylinder/DPhi         = 360. deg
+d:Ge/TG186_CapsuleCylinder/TransZ       = -0.4 mm
+
+# Active Ir-192 core: z_world in [-1.75, +1.75] mm (centered at z_world = 0)
+s:Ge/ActiveCore/Type         = "TsCylinder"
+s:Ge/ActiveCore/Material     = "G4_Ir"
+s:Ge/ActiveCore/Parent       = "TG186_CapsuleCylinder"
+d:Ge/ActiveCore/RMin         = 0. mm
+d:Ge/ActiveCore/RMax         = 0.3 mm
+d:Ge/ActiveCore/HL           = 1.75 mm
+d:Ge/ActiveCore/SPhi         = 0. deg
+d:Ge/ActiveCore/DPhi         = 360. deg
+d:Ge/ActiveCore/TransZ       = 0.4 mm
+
+# Distal hemispherical cap: z in [+1.85, +2.35] mm
+s:Ge/TG186_CapsuleCap/Type         = "TsSphere"
+s:Ge/TG186_CapsuleCap/Material     = "TG186CapsuleSteel"
+s:Ge/TG186_CapsuleCap/Parent       = "SourceCapsule"
+d:Ge/TG186_CapsuleCap/RMin         = 0. mm
+d:Ge/TG186_CapsuleCap/RMax         = 0.5 mm
+d:Ge/TG186_CapsuleCap/SPhi         = 0. deg
+d:Ge/TG186_CapsuleCap/DPhi         = 360. deg
+d:Ge/TG186_CapsuleCap/STheta       = 0. deg
+d:Ge/TG186_CapsuleCap/DTheta       = 90. deg
+d:Ge/TG186_CapsuleCap/TransZ       = 1.85 mm
+
+# Proximal drive cable: z in [-4.65, -2.65] mm (2.0 mm standard WG-MBDCA cable)
+s:Ge/TG186_Cable/Type         = "TsCylinder"
+s:Ge/TG186_Cable/Material     = "TG186CableSteel"
+s:Ge/TG186_Cable/Parent       = "SourceCapsule"
+d:Ge/TG186_Cable/RMin         = 0. mm
+d:Ge/TG186_Cable/RMax         = 0.5 mm
+d:Ge/TG186_Cable/HL           = 1.0 mm
+d:Ge/TG186_Cable/SPhi         = 0. deg
+d:Ge/TG186_Cable/DPhi         = 360. deg
+d:Ge/TG186_Cable/TransZ       = -3.65 mm
+
+# Volumetric photon source (NNDC / Rivard 2010 Ir-192 spectrum, >= 10 keV cutoff)
+s:So/Source/Type                      = "Volumetric"
+s:So/Source/Component                 = "ActiveCore"
+s:So/Source/ActiveMaterial            = "G4_Ir"
+s:So/Source/BeamParticle              = "gamma"
+i:So/Source/NumberOfHistoriesInRun    = 10000
+i:So/Source/MaxNumberOfPointsToSample = 1000000000
+s:So/Source/BeamEnergySpectrumType    = "Discrete"
+
+dv:So/Source/BeamEnergySpectrumValues = 39 61.486 63.0 65.122 66.831 71.079 71.414 73.363 75.368 75.749 77.831 110.4 136.3426 176.98 201.3112 205.79430 280.27 283.2668 295.95650 308.45507 316.50618 329.17 374.4852 416.4688 420.52 468.0688 484.5751 485.30 489.06 588.5810 593.49 599.41 604.41105 612.4621 703.87 765.8 884.5365 1061.48 1089.9 1378.20 keV
+uv:So/Source/BeamEnergySpectrumWeightsUnscaled = 39 0.0120 0.0205 0.0263 0.0446 0.00241 0.00466 0.00163 0.00533 0.01025 0.00365 0.000122 0.0020 0.000043 0.00473 0.0334 0.00009 0.00266 0.2872 0.2968 0.8271 0.000174 0.00726 0.00669 0.00069 0.4781 0.03187 0.000023 0.00438 0.04517 0.000421 0.000039 0.0820 0.0534 0.000053 0.000013 0.00291 0.000530 0.000012 0.000012
+uv:So/Source/BeamEnergySpectrumWeights = 0.43492973 * So/Source/BeamEnergySpectrumWeightsUnscaled

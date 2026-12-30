@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MIT
+# NON-CLINICAL RESEARCH & EDUCATIONAL GEOMETRY/DATA ONLY (ZERO-PHI)
+# ==============================================================================
+# topas_brachy — Eckert & Ziegler BEBIG Co-60 HDR Source (Model GK60M21)
+# References:
+#   - Ballester et al., Phys. Med. Biol. 50(21), N309-N316 (2005), DOI:10.1088/0031-9155/50/21/N03
+#   - Perez-Calatayud et al., Med. Phys. 39(5), 2904-2929 (2012) [HEBD Report 229], DOI:10.1118/1.3703892
+#   - Safigholi et al., Med. Phys. 50(3), 1928-1941 (2023) [CLRP TG-43v2], DOI:10.1002/mp.16176
+# Geometry Origin: Geometric center of active Co-60 core (L = 3.5 mm, D = 0.6 mm), +Z = distal tip
+# ==============================================================================
+
+s:Ge/SourceCapsule/Type   = "Group"
+s:Ge/SourceCapsule/Parent = "World"
+
+# Outer stainless steel capsule: z_world in [-2.35, +2.59] mm (HL = 2.47 mm, TransZ = +0.12 mm)
+s:Ge/GK60_Capsule/Type         = "TsCylinder"
+s:Ge/GK60_Capsule/Material     = "SS316L_780"
+s:Ge/GK60_Capsule/Parent       = "SourceCapsule"
+d:Ge/GK60_Capsule/RMin         = 0. mm
+d:Ge/GK60_Capsule/RMax         = 0.50 mm
+d:Ge/GK60_Capsule/HL           = 2.47 mm
+d:Ge/GK60_Capsule/SPhi         = 0. deg
+d:Ge/GK60_Capsule/DPhi         = 360. deg
+d:Ge/GK60_Capsule/TransZ       = 0.12 mm
+
+# Radial air cavity surrounding active core: z_world in [-1.75, +1.75] mm -> z_loc = -0.12 mm
+s:Ge/GK60_AirCavity/Type       = "TsCylinder"
+s:Ge/GK60_AirCavity/Material   = "AirTG43"
+s:Ge/GK60_AirCavity/Parent     = "GK60_Capsule"
+d:Ge/GK60_AirCavity/RMin       = 0. mm
+d:Ge/GK60_AirCavity/RMax       = 0.35 mm
+d:Ge/GK60_AirCavity/HL         = 1.75 mm
+d:Ge/GK60_AirCavity/SPhi       = 0. deg
+d:Ge/GK60_AirCavity/DPhi       = 360. deg
+d:Ge/GK60_AirCavity/TransZ     = -0.12 mm
+
+# Active metallic Co-60 core: z_world in [-1.75, +1.75] mm (centered at z_world = 0)
+s:Ge/ActiveCore/Type           = "TsCylinder"
+s:Ge/ActiveCore/Material       = "G4_Co"
+s:Ge/ActiveCore/Parent         = "GK60_AirCavity"
+d:Ge/ActiveCore/RMin           = 0. mm
+d:Ge/ActiveCore/RMax           = 0.30 mm
+d:Ge/ActiveCore/HL             = 1.75 mm
+d:Ge/ActiveCore/SPhi           = 0. deg
+d:Ge/ActiveCore/DPhi           = 360. deg
+d:Ge/ActiveCore/TransZ         = 0. mm
+
+# Proximal conical air recess: z_world in [-1.95, -1.75] mm -> z_loc = -1.97 mm
+s:Ge/GK60_AirCone/Type         = "G4Cons"
+s:Ge/GK60_AirCone/Material     = "AirTG43"
+s:Ge/GK60_AirCone/Parent       = "GK60_Capsule"
+d:Ge/GK60_AirCone/RMin1        = 0. mm
+d:Ge/GK60_AirCone/RMax1        = 0.0 mm
+d:Ge/GK60_AirCone/RMin2        = 0. mm
+d:Ge/GK60_AirCone/RMax2        = 0.35 mm
+d:Ge/GK60_AirCone/HL           = 0.10 mm
+d:Ge/GK60_AirCone/SPhi         = 0. deg
+d:Ge/GK60_AirCone/DPhi         = 360. deg
+d:Ge/GK60_AirCone/TransZ       = -1.97 mm
+
+# Proximal drive cable (5.0 mm): z_world in [-7.35, -2.35] mm
+s:Ge/GK60_Cable/Type           = "TsCylinder"
+s:Ge/GK60_Cable/Material       = "SS316L_690"
+s:Ge/GK60_Cable/Parent         = "SourceCapsule"
+d:Ge/GK60_Cable/RMin           = 0. mm
+d:Ge/GK60_Cable/RMax           = 0.50 mm
+d:Ge/GK60_Cable/HL             = 2.50 mm
+d:Ge/GK60_Cable/SPhi           = 0. deg
+d:Ge/GK60_Cable/DPhi           = 360. deg
+d:Ge/GK60_Cable/TransZ         = -4.85 mm
+
+# Volumetric photon source (NNDC Co-60 primary gamma lines)
+s:So/Source/Type                      = "Volumetric"
+s:So/Source/Component                 = "ActiveCore"
+s:So/Source/ActiveMaterial            = "G4_Co"
+s:So/Source/BeamParticle              = "gamma"
+i:So/Source/NumberOfHistoriesInRun    = 10000
+i:So/Source/MaxNumberOfPointsToSample = 1000000000
+s:So/Source/BeamEnergySpectrumType    = "Discrete"
+dv:So/Source/BeamEnergySpectrumValues = 2 1173.228 1332.492 keV
+uv:So/Source/BeamEnergySpectrumWeights = 2 0.499668 0.500332

@@ -1,0 +1,125 @@
+# ==============================================================================
+# SPDX-License-Identifier: MIT
+# NON-CLINICAL RESEARCH & EDUCATIONAL GEOMETRY ONLY (ZERO-PHI)
+#
+# topas_brachy — Public Generic Tandem & Shielded Ovoids GYN Applicator
+# Original non-proprietary parametric geometry inspired by published Fletcher-style
+# tandem-and-ovoids brachytherapy literature:
+#   - Beaulieu et al., AAPM TG-186, Med. Phys. 39(10), 6208-6236 (2012), DOI:10.1118/1.4747264
+#   - Gifford et al., Med. Phys. 32(7), 2288-2294 (2005), DOI:10.1118/1.1944247
+#   - ICRU Report 89 (2013), Prescribing, Recording, and Reporting Brachytherapy for Cancer of the Cervix
+#
+# Strict DICOM LPS Coordinate Convention (+X = Patient Left, -X = Patient Right,
+# +Y = Posterior/Rectum, -Y = Anterior/Bladder, +Z = Superior):
+#   - Titanium Ti-6Al-4V intrauterine tandem (OD = 3.2 mm, ID = 1.6 mm, L = 70 mm)
+#   - Patient-Left (+X = +15 mm) & Patient-Right (-X = -15 mm) PMMA ovoid caps
+#     (OD = 20 mm, H = 26 mm, center-to-center = 30 mm) each housing an internal
+#     stainless catheter tube and anterior (-Y, Bladder) / posterior (+Y, Rectum)
+#     Densimet D176 tungsten-alloy shields (thickness 2.5 mm)
+#   - Zero proprietary vendor CAD; 100% open research & TG-186 educational model.
+#   - Trademark notice: "Densimet" is a trademark of Plansee SE; no vendor endorsement implied.
+# ==============================================================================
+
+s:Ge/ApplicatorGroup/Type   = "Group"
+s:Ge/ApplicatorGroup/Parent = "World"
+
+# Intrauterine Titanium Tandem (z in [-10.0, +60.0] mm -> HL = 35 mm, TransZ = +25 mm)
+s:Ge/Tandem_Tube/Type     = "TsCylinder"
+s:Ge/Tandem_Tube/Material = "Ti6Al4V"
+s:Ge/Tandem_Tube/Parent   = "ApplicatorGroup"
+d:Ge/Tandem_Tube/RMin     = 0. mm
+d:Ge/Tandem_Tube/RMax     = 1.6 mm
+d:Ge/Tandem_Tube/HL       = 35.0 mm
+d:Ge/Tandem_Tube/TransZ   = 25.0 mm
+
+s:Ge/Tandem_Lumen/Type     = "TsCylinder"
+s:Ge/Tandem_Lumen/Material = "AirTG43"
+s:Ge/Tandem_Lumen/Parent   = "Tandem_Tube"
+d:Ge/Tandem_Lumen/RMin     = 0. mm
+d:Ge/Tandem_Lumen/RMax     = 0.8 mm
+d:Ge/Tandem_Lumen/HL       = 34.0 mm
+
+# Patient-Left Ovoid (DICOM LPS: +X = +15 mm, z in [-20.0, +6.0] mm -> HL = 13.0 mm, TransZ = -7.0 mm)
+s:Ge/Ovoid_Left/Type     = "TsCylinder"
+s:Ge/Ovoid_Left/Material = "PMMA_TG186"
+s:Ge/Ovoid_Left/Parent   = "ApplicatorGroup"
+d:Ge/Ovoid_Left/RMin     = 0. mm
+d:Ge/Ovoid_Left/RMax     = 10.0 mm
+d:Ge/Ovoid_Left/HL       = 13.0 mm
+d:Ge/Ovoid_Left/TransX   = 15.0 mm
+d:Ge/Ovoid_Left/TransZ   = -7.0 mm
+
+s:Ge/Ovoid_Left_Tube/Type     = "TsCylinder"
+s:Ge/Ovoid_Left_Tube/Material = "SS316L_800"
+s:Ge/Ovoid_Left_Tube/Parent   = "Ovoid_Left"
+d:Ge/Ovoid_Left_Tube/RMin     = 0.8 mm
+d:Ge/Ovoid_Left_Tube/RMax     = 1.6 mm
+d:Ge/Ovoid_Left_Tube/HL       = 12.0 mm
+
+s:Ge/Ovoid_Left_Lumen/Type     = "TsCylinder"
+s:Ge/Ovoid_Left_Lumen/Material = "AirTG43"
+s:Ge/Ovoid_Left_Lumen/Parent   = "Ovoid_Left"
+d:Ge/Ovoid_Left_Lumen/RMin     = 0. mm
+d:Ge/Ovoid_Left_Lumen/RMax     = 0.8 mm
+d:Ge/Ovoid_Left_Lumen/HL       = 12.0 mm
+
+# DICOM LPS: Anterior = -Y (Bladder, phi in [225, 315] deg); Posterior = +Y (Rectum, phi in [45, 135] deg)
+s:Ge/Ovoid_Left_BladderShield/Type     = "TsCylinder"
+s:Ge/Ovoid_Left_BladderShield/Material = "DensimetD176"
+s:Ge/Ovoid_Left_BladderShield/Parent   = "Ovoid_Left"
+d:Ge/Ovoid_Left_BladderShield/RMin     = 5.5 mm
+d:Ge/Ovoid_Left_BladderShield/RMax     = 8.0 mm
+d:Ge/Ovoid_Left_BladderShield/HL       = 10.0 mm
+d:Ge/Ovoid_Left_BladderShield/SPhi     = 225. deg
+d:Ge/Ovoid_Left_BladderShield/DPhi     = 90. deg
+
+s:Ge/Ovoid_Left_RectalShield/Type     = "TsCylinder"
+s:Ge/Ovoid_Left_RectalShield/Material = "DensimetD176"
+s:Ge/Ovoid_Left_RectalShield/Parent   = "Ovoid_Left"
+d:Ge/Ovoid_Left_RectalShield/RMin     = 5.5 mm
+d:Ge/Ovoid_Left_RectalShield/RMax     = 8.0 mm
+d:Ge/Ovoid_Left_RectalShield/HL       = 10.0 mm
+d:Ge/Ovoid_Left_RectalShield/SPhi     = 45. deg
+d:Ge/Ovoid_Left_RectalShield/DPhi     = 90. deg
+
+# Patient-Right Ovoid (DICOM LPS: -X = -15 mm, z in [-20.0, +6.0] mm)
+s:Ge/Ovoid_Right/Type     = "TsCylinder"
+s:Ge/Ovoid_Right/Material = "PMMA_TG186"
+s:Ge/Ovoid_Right/Parent   = "ApplicatorGroup"
+d:Ge/Ovoid_Right/RMin     = 0. mm
+d:Ge/Ovoid_Right/RMax     = 10.0 mm
+d:Ge/Ovoid_Right/HL       = 13.0 mm
+d:Ge/Ovoid_Right/TransX   = -15.0 mm
+d:Ge/Ovoid_Right/TransZ   = -7.0 mm
+
+s:Ge/Ovoid_Right_Tube/Type     = "TsCylinder"
+s:Ge/Ovoid_Right_Tube/Material = "SS316L_800"
+s:Ge/Ovoid_Right_Tube/Parent   = "Ovoid_Right"
+d:Ge/Ovoid_Right_Tube/RMin     = 0.8 mm
+d:Ge/Ovoid_Right_Tube/RMax     = 1.6 mm
+d:Ge/Ovoid_Right_Tube/HL       = 12.0 mm
+
+s:Ge/Ovoid_Right_Lumen/Type     = "TsCylinder"
+s:Ge/Ovoid_Right_Lumen/Material = "AirTG43"
+s:Ge/Ovoid_Right_Lumen/Parent   = "Ovoid_Right"
+d:Ge/Ovoid_Right_Lumen/RMin     = 0. mm
+d:Ge/Ovoid_Right_Lumen/RMax     = 0.8 mm
+d:Ge/Ovoid_Right_Lumen/HL       = 12.0 mm
+
+s:Ge/Ovoid_Right_BladderShield/Type     = "TsCylinder"
+s:Ge/Ovoid_Right_BladderShield/Material = "DensimetD176"
+s:Ge/Ovoid_Right_BladderShield/Parent   = "Ovoid_Right"
+d:Ge/Ovoid_Right_BladderShield/RMin     = 5.5 mm
+d:Ge/Ovoid_Right_BladderShield/RMax     = 8.0 mm
+d:Ge/Ovoid_Right_BladderShield/HL       = 10.0 mm
+d:Ge/Ovoid_Right_BladderShield/SPhi     = 225. deg
+d:Ge/Ovoid_Right_BladderShield/DPhi     = 90. deg
+
+s:Ge/Ovoid_Right_RectalShield/Type     = "TsCylinder"
+s:Ge/Ovoid_Right_RectalShield/Material = "DensimetD176"
+s:Ge/Ovoid_Right_RectalShield/Parent   = "Ovoid_Right"
+d:Ge/Ovoid_Right_RectalShield/RMin     = 5.5 mm
+d:Ge/Ovoid_Right_RectalShield/RMax     = 8.0 mm
+d:Ge/Ovoid_Right_RectalShield/HL       = 10.0 mm
+d:Ge/Ovoid_Right_RectalShield/SPhi     = 45. deg
+d:Ge/Ovoid_Right_RectalShield/DPhi     = 90. deg

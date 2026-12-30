@@ -1,0 +1,118 @@
+{
+  "source_muen": "OpenTOPAS examples/Brachytherapy/Muen.dat (NIST XCOM Z=1..92, 1 keV..20 MeV)",
+  "interpolation_law": "Log-log (power-law) LinLogLogInterpolate matching OpenTOPAS TsScoreTrackLengthEstimator.cc",
+  "subdivisions_per_nist_interval": 12,
+  "format_precision": "%.6E",
+  "continuum_scan_points": 20000,
+  "max_water_continuum_err_pct_1keV_20MeV": 0.003279,
+  "max_water_continuum_err_energy_MeV": 0.039522,
+  "water_jensen_reduction_factor": 94.4,
+  "max_dryair_continuum_err_pct_10keV_20MeV": 0.004012,
+  "max_dryair_continuum_err_energy_MeV": 0.060726,
+  "dryair_jensen_reduction_factor_ge10keV": 117.1,
+  "max_dryair_continuum_err_pct_1keV_20MeV": 0.004012,
+  "argon_k_edge_3_2029keV_preserved": {
+    "below_edge_rel_err_pct": 2e-05,
+    "above_edge_rel_err_pct": 2e-05
+  },
+  "max_water_mid_interval_err_pct": 0.003279,
+  "max_dryair_mid_interval_err_pct": 0.004012,
+  "files": {
+    "Muen.dat": {
+      "bytes": 143843,
+      "sha256": "43f5a8e73a2666e14b43c6deea35da37b17f623923c71db44e75eaeb60b012ce"
+    },
+    "Muen_water_allZ.dat": {
+      "bytes": 1511187,
+      "sha256": "d495d53187d9607a1bda14487cab99c9fa6b3fb803ca615e75e2a6cd14d235b2"
+    },
+    "Muen_dryair_allZ.dat": {
+      "bytes": 1557831,
+      "sha256": "5d6837b6858808c27da6f271328922025644460ee6ec0fda00ebc403970447f7"
+    }
+  },
+  "water_weights": {
+    "H": 0.11189834407236524,
+    "O": 0.8881016559276348
+  },
+  "dry_air_weights": {
+    "6": 0.000124,
+    "7": 0.755268,
+    "8": 0.231781,
+    "18": 0.012827
+  },
+  "spot_checks": {
+    "0.03504_MeV": {
+      "water_mu_en_cm2_g": 0.100383,
+      "water_identity_rel_err_pct": 0.00219289,
+      "dryair_mu_en_cm2_g": 0.099177,
+      "dryair_identity_rel_err_pct": 0.00016219
+    },
+    "0.05_MeV": {
+      "water_mu_en_cm2_g": 0.042232,
+      "water_identity_rel_err_pct": 7.66e-06,
+      "dryair_mu_en_cm2_g": 0.04097,
+      "dryair_identity_rel_err_pct": 2.88e-06
+    },
+    "0.05751_MeV": {
+      "water_mu_en_cm2_g": 0.034,
+      "water_identity_rel_err_pct": 0.00098047,
+      "dryair_mu_en_cm2_g": 0.032556,
+      "dryair_identity_rel_err_pct": 0.00062705
+    },
+    "0.06312_MeV": {
+      "water_mu_en_cm2_g": 0.030717,
+      "water_identity_rel_err_pct": 0.00066428,
+      "dryair_mu_en_cm2_g": 0.029094,
+      "dryair_identity_rel_err_pct": 0.00150315
+    },
+    "0.06886_MeV": {
+      "water_mu_en_cm2_g": 0.028832,
+      "water_identity_rel_err_pct": 0.00138387,
+      "dryair_mu_en_cm2_g": 0.027057,
+      "dryair_identity_rel_err_pct": 0.00249979
+    },
+    "0.07_MeV": {
+      "water_mu_en_cm2_g": 0.028495,
+      "water_identity_rel_err_pct": 0.00182525,
+      "dryair_mu_en_cm2_g": 0.0267,
+      "dryair_identity_rel_err_pct": 0.0031171
+    },
+    "0.1_MeV": {
+      "water_mu_en_cm2_g": 0.025461,
+      "water_identity_rel_err_pct": 1.46e-05,
+      "dryair_mu_en_cm2_g": 0.023253,
+      "dryair_identity_rel_err_pct": 5.2e-06
+    },
+    "0.3_MeV": {
+      "water_mu_en_cm2_g": 0.031923,
+      "water_identity_rel_err_pct": 1.461e-05,
+      "dryair_mu_en_cm2_g": 0.028724,
+      "dryair_identity_rel_err_pct": 6.27e-06
+    },
+    "0.355_MeV": {
+      "water_mu_en_cm2_g": 0.032423,
+      "water_identity_rel_err_pct": 3.62e-06,
+      "dryair_mu_en_cm2_g": 0.029172,
+      "dryair_identity_rel_err_pct": 6.54e-06
+    },
+    "0.4_MeV": {
+      "water_mu_en_cm2_g": 0.032783,
+      "water_identity_rel_err_pct": 1.483e-05,
+      "dryair_mu_en_cm2_g": 0.029493,
+      "dryair_identity_rel_err_pct": 1.553e-05
+    },
+    "1.0_MeV": {
+      "water_mu_en_cm2_g": 0.031031,
+      "water_identity_rel_err_pct": 7.29e-06,
+      "dryair_mu_en_cm2_g": 0.027888,
+      "dryair_identity_rel_err_pct": 1.248e-05
+    },
+    "1.25_MeV": {
+      "water_mu_en_cm2_g": 0.029646,
+      "water_identity_rel_err_pct": 1.434e-05,
+      "dryair_mu_en_cm2_g": 0.026655,
+      "dryair_identity_rel_err_pct": 1.594e-05
+    }
+  }
+}

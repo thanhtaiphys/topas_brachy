@@ -1,0 +1,33 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Secrets & local config
+.env
+.env.*
+*.pem
+*.key
+
+# Large downloaded benchmark archives & local MC run outputs
+05_open_source_test_cases/*.zip
+05_open_source_test_cases/CLRP_*/
+05_open_source_test_cases/WGDCAB_*/
+05_open_source_test_cases/Cervical_*/
+runs/
+output/
+*.dcm
+*.phsp
+*.3ddose
+*.egsphant
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

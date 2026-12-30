@@ -1,0 +1,1073 @@
+{
+  "experiment": "Exp B: Paired Dual-TLE Covariance, Ratio FOM, Explicit Finite Water Cavities & Absorption-Edge Audit",
+  "generated_utc": "2026-12-29T23:44:22.378349+00:00",
+  "total_elapsed_s": 28.21,
+  "opentopas_dosetowater_cpp_verification": {
+    "source_file": "OpenTOPAS/scoring/TsScoreDoseToMaterial.cc (v4.0.0-109-g01f3ea9)",
+    "lines_verified": "L61-62 (G4_WATER), L75-78 (100 MeV proton neutral fallback), L176-247 (ComputeTotalDEDX stopping-power ratio)",
+    "definition": "Multiplies local deposited dose D_{m,m} by unrestricted total mass stopping-power ratio (S/rho)_w/(S/rho)_m (Bragg-Gray small-cavity convention) for charged particles, and by 100 MeV proton stopping-power ratio for neutral-particle local energy deposits."
+  },
+  "paired_vs_unpaired_covariance": {
+    "Ir192_TG186__WaterTG43": {
+      "source_model_id": "Ir192_TG186",
+      "medium": "WaterTG43",
+      "n_batches": 10,
+      "histories_per_batch_paired": 1000000,
+      "histories_per_batch_unpaired_total": 1000000,
+      "r_2p25cm_paired": {
+        "mean_ratio": 0.999999,
+        "se_ratio_empirical": 7.834628198376275e-10,
+        "rel_se_ratio_pct": 0.0,
+        "ci95_ratio": [
+          0.999999,
+          0.999999
+        ],
+        "pearson_rho": 1.0,
+        "cov_dmm_dwm": 5.1925171828725697e-33,
+        "rel_se_prop_with_cov_pct": 0.0,
+        "rel_se_prop_no_cov_pct": 0.121939,
+        "total_wall_time_s": 179.13,
+        "ratio_fom_inv_s": null
+      },
+      "r_2p25cm_unpaired_equal_cost": {
+        "mean_ratio": 1.000228,
+        "se_ratio_empirical": 0.0020084761164552876,
+        "rel_se_ratio_pct": 0.200802,
+        "ci95_ratio": [
+          0.995684,
+          1.004771
+        ],
+        "pearson_rho": -0.240479,
+        "cov_dmm_dwm": -2.6965740959951554e-33,
+        "rel_se_prop_with_cov_pct": 0.200736,
+        "rel_se_prop_no_cov_pct": 0.180487,
+        "total_wall_time_s": 182.49,
+        "ratio_fom_inv_s": 1359.0
+      },
+      "ratio_se_reduction_factor": null,
+      "ratio_fom_gain_factor": null,
+      "mean_ratio_all_shells_0p75_4p75cm": 0.999999,
+      "radii_cm": [
+        0.75,
+        1.25,
+        1.75,
+        2.25,
+        2.75,
+        3.25,
+        3.75,
+        4.25,
+        4.75
+      ],
+      "radial_paired_mean_ratio": [
+        1.0,
+        0.999999,
+        0.999999,
+        0.999999,
+        0.999999,
+        0.999999,
+        0.999999,
+        0.999999,
+        0.999999
+      ],
+      "radial_paired_se_ratio": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radial_paired_pearson_rho": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Ir192_TG186__TG186_SoftTissue": {
+      "source_model_id": "Ir192_TG186",
+      "medium": "TG186_SoftTissue",
+      "n_batches": 10,
+      "histories_per_batch_paired": 1000000,
+      "histories_per_batch_unpaired_total": 1000000,
+      "r_2p25cm_paired": {
+        "mean_ratio": 0.992242,
+        "se_ratio_empirical": 8.416617369990676e-06,
+        "rel_se_ratio_pct": 0.000848,
+        "ci95_ratio": [
+          0.992223,
+          0.992261
+        ],
+        "pearson_rho": 0.999959,
+        "cov_dmm_dwm": 5.9840439111061826e-33,
+        "rel_se_prop_with_cov_pct": 0.000848,
+        "rel_se_prop_no_cov_pct": 0.13137,
+        "total_wall_time_s": 191.53,
+        "ratio_fom_inv_s": 72565375.3
+      },
+      "r_2p25cm_unpaired_equal_cost": {
+        "mean_ratio": 0.993015,
+        "se_ratio_empirical": 0.0012061048387501086,
+        "rel_se_ratio_pct": 0.121459,
+        "ci95_ratio": [
+          0.990287,
+          0.995744
+        ],
+        "pearson_rho": 0.251148,
+        "cov_dmm_dwm": 1.6736761205689308e-33,
+        "rel_se_prop_with_cov_pct": 0.121014,
+        "rel_se_prop_no_cov_pct": 0.139589,
+        "total_wall_time_s": 195.6,
+        "ratio_fom_inv_s": 3465.5
+      },
+      "ratio_se_reduction_factor": 143.23,
+      "ratio_fom_gain_factor": 20939.4,
+      "mean_ratio_all_shells_0p75_4p75cm": 0.991634,
+      "radii_cm": [
+        0.75,
+        1.25,
+        1.75,
+        2.25,
+        2.75,
+        3.25,
+        3.75,
+        4.25,
+        4.75
+      ],
+      "radial_paired_mean_ratio": [
+        0.993483,
+        0.993128,
+        0.99271,
+        0.992242,
+        0.991747,
+        0.991212,
+        0.990653,
+        0.990058,
+        0.989469
+      ],
+      "radial_paired_se_ratio": [
+        4e-06,
+        7e-06,
+        9e-06,
+        8e-06,
+        1.3e-05,
+        1.4e-05,
+        1.6e-05,
+        1.2e-05,
+        1.6e-05
+      ],
+      "radial_paired_pearson_rho": [
+        0.999979,
+        0.999969,
+        0.999956,
+        0.999959,
+        0.999917,
+        0.999945,
+        0.99995,
+        0.999973,
+        0.999941
+      ]
+    },
+    "Ir192_TG186__PMMA_TG186": {
+      "source_model_id": "Ir192_TG186",
+      "medium": "PMMA_TG186",
+      "n_batches": 10,
+      "histories_per_batch_paired": 1000000,
+      "histories_per_batch_unpaired_total": 1000000,
+      "r_2p25cm_paired": {
+        "mean_ratio": 0.963743,
+        "se_ratio_empirical": 2.2991642493725314e-05,
+        "rel_se_ratio_pct": 0.002386,
+        "ci95_ratio": [
+          0.963691,
+          0.963795
+        ],
+        "pearson_rho": 0.999022,
+        "cov_dmm_dwm": 1.9325650659873617e-33,
+        "rel_se_prop_with_cov_pct": 0.002387,
+        "rel_se_prop_no_cov_pct": 0.075538,
+        "total_wall_time_s": 168.97,
+        "ratio_fom_inv_s": 10398818.8
+      },
+      "r_2p25cm_unpaired_equal_cost": {
+        "mean_ratio": 0.963035,
+        "se_ratio_empirical": 0.00240340902878653,
+        "rel_se_ratio_pct": 0.249566,
+        "ci95_ratio": [
+          0.957598,
+          0.968472
+        ],
+        "pearson_rho": -0.084181,
+        "cov_dmm_dwm": -1.6303406072450133e-33,
+        "rel_se_prop_with_cov_pct": 0.250637,
+        "rel_se_prop_no_cov_pct": 0.240885,
+        "total_wall_time_s": 172.05,
+        "ratio_fom_inv_s": 933.2
+      },
+      "ratio_se_reduction_factor": 104.6,
+      "ratio_fom_gain_factor": 11143.2,
+      "mean_ratio_all_shells_0p75_4p75cm": 0.961184,
+      "radii_cm": [
+        0.75,
+        1.25,
+        1.75,
+        2.25,
+        2.75,
+        3.25,
+        3.75,
+        4.25,
+        4.75
+      ],
+      "radial_paired_mean_ratio": [
+        0.968637,
+        0.96724,
+        0.965612,
+        0.963743,
+        0.961686,
+        0.959447,
+        0.957162,
+        0.954812,
+        0.952316
+      ],
+      "radial_paired_se_ratio": [
+        1.1e-05,
+        1.4e-05,
+        2.2e-05,
+        2.3e-05,
+        2.3e-05,
+        2.9e-05,
+        2.6e-05,
+        6.5e-05,
+        7.5e-05
+      ],
+      "radial_paired_pearson_rho": [
+        0.999612,
+        0.999781,
+        0.99961,
+        0.999022,
+        0.999107,
+        0.999363,
+        0.999543,
+        0.998183,
+        0.999031
+      ]
+    },
+    "Ir192_TG186__TG186_CorticalBone": {
+      "source_model_id": "Ir192_TG186",
+      "medium": "TG186_CorticalBone",
+      "n_batches": 10,
+      "histories_per_batch_paired": 1000000,
+      "histories_per_batch_unpaired_total": 1000000,
+      "r_2p25cm_paired": {
+        "mean_ratio": 1.039026,
+        "se_ratio_empirical": 0.0001695419090001229,
+        "rel_se_ratio_pct": 0.016317,
+        "ci95_ratio": [
+          1.038642,
+          1.03941
+        ],
+        "pearson_rho": 0.988125,
+        "cov_dmm_dwm": 5.6978739972820775e-33,
+        "rel_se_prop_with_cov_pct": 0.016312,
+        "rel_se_prop_no_cov_pct": 0.130708,
+        "total_wall_time_s": 162.41,
+        "ratio_fom_inv_s": 231245.4
+      },
+      "r_2p25cm_unpaired_equal_cost": {
+        "mean_ratio": 1.038797,
+        "se_ratio_empirical": 0.0021433312677210424,
+        "rel_se_ratio_pct": 0.206328,
+        "ci95_ratio": [
+          1.033948,
+          1.043646
+        ],
+        "pearson_rho": -0.092398,
+        "cov_dmm_dwm": -1.2310984999472053e-33,
+        "rel_se_prop_with_cov_pct": 0.206844,
+        "rel_se_prop_no_cov_pct": 0.197907,
+        "total_wall_time_s": 162.43,
+        "ratio_fom_inv_s": 1446.1
+      },
+      "ratio_se_reduction_factor": 12.64,
+      "ratio_fom_gain_factor": 159.9,
+      "mean_ratio_all_shells_0p75_4p75cm": 1.05388,
+      "radii_cm": [
+        0.75,
+        1.25,
+        1.75,
+        2.25,
+        2.75,
+        3.25,
+        3.75,
+        4.25,
+        4.75
+      ],
+      "radial_paired_mean_ratio": [
+        0.988099,
+        1.005085,
+        1.02211,
+        1.039026,
+        1.055646,
+        1.07163,
+        1.08649,
+        1.101294,
+        1.115537
+      ],
+      "radial_paired_se_ratio": [
+        0.000139,
+        0.000132,
+        0.000183,
+        0.00017,
+        0.00022,
+        0.000359,
+        0.000466,
+        0.000326,
+        0.000629
+      ],
+      "radial_paired_pearson_rho": [
+        0.970601,
+        0.98371,
+        0.97736,
+        0.988125,
+        0.987558,
+        0.983756,
+        0.951,
+        0.980606,
+        0.929214
+      ]
+    },
+    "Yb169_Model4140__WaterTG43": {
+      "source_model_id": "Yb169_Model4140",
+      "medium": "WaterTG43",
+      "n_batches": 10,
+      "histories_per_batch_paired": 1000000,
+      "histories_per_batch_unpaired_total": 1000000,
+      "r_2p25cm_paired": {
+        "mean_ratio": 0.999995,
+        "se_ratio_empirical": 6.826796746666039e-09,
+        "rel_se_ratio_pct": 1e-06,
+        "ci95_ratio": [
+          0.999995,
+          0.999995
+        ],
+        "pearson_rho": 1.0,
+        "cov_dmm_dwm": 9.125040273236788e-34,
+        "rel_se_prop_with_cov_pct": 1e-06,
+        "rel_se_prop_no_cov_pct": 0.216065,
+        "total_wall_time_s": 90.22,
+        "ratio_fom_inv_s": 237835816650452.4
+      },
+      "r_2p25cm_unpaired_equal_cost": {
+        "mean_ratio": 1.000133,
+        "se_ratio_empirical": 0.0020206424640752067,
+        "rel_se_ratio_pct": 0.202037,
+        "ci95_ratio": [
+          0.995562,
+          1.004704
+        ],
+        "pearson_rho": 0.023478,
+        "cov_dmm_dwm": 1.8049144605920747e-35,
+        "rel_se_prop_with_cov_pct": 0.200595,
+        "rel_se_prop_no_cov_pct": 0.202881,
+        "total_wall_time_s": 95.37,
+        "ratio_fom_inv_s": 2568.8
+      },
+      "ratio_se_reduction_factor": 202037.0,
+      "ratio_fom_gain_factor": 92586350299.9,
+      "mean_ratio_all_shells_0p75_4p75cm": 0.999995,
+      "radii_cm": [
+        0.75,
+        1.25,
+        1.75,
+        2.25,
+        2.75,
+        3.25,
+        3.75,
+        4.25,
+        4.75
+      ],
+      "radial_paired_mean_ratio": [
+        0.999996,
+        0.999996,
+        0.999995,
+        0.999995,
+        0.999995,
+        0.999995,
+        0.999994,
+        0.999994,
+        0.999994
+      ],
+      "radial_paired_se_ratio": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radial_paired_pearson_rho": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Yb169_Model4140__TG186_SoftTissue": {
+      "source_model_id": "Yb169_Model4140",
+      "medium": "TG186_SoftTissue",
+      "n_batches": 10,
+      "histories_per_batch_paired": 1000000,
+      "histories_per_batch_unpaired_total": 1000000,
+      "r_2p25cm_paired": {
+        "mean_ratio": 0.956214,
+        "se_ratio_empirical": 2.883918686869833e-05,
+        "rel_se_ratio_pct": 0.003016,
+        "ci95_ratio": [
+          0.956148,
+          0.956279
+        ],
+        "pearson_rho": 0.999778,
+        "cov_dmm_dwm": 7.329335637694477e-34,
+        "rel_se_prop_with_cov_pct": 0.003019,
+        "rel_se_prop_no_cov_pct": 0.195256,
+        "total_wall_time_s": 117.58,
+        "ratio_fom_inv_s": 9349752.6
+      },
+      "r_2p25cm_unpaired_equal_cost": {
+        "mean_ratio": 0.957016,
+        "se_ratio_empirical": 0.002225089490807047,
+        "rel_se_ratio_pct": 0.232503,
+        "ci95_ratio": [
+          0.951982,
+          0.962049
+        ],
+        "pearson_rho": -0.115545,
+        "cov_dmm_dwm": -1.0732548750051289e-34,
+        "rel_se_prop_with_cov_pct": 0.232682,
+        "rel_se_prop_no_cov_pct": 0.220346,
+        "total_wall_time_s": 124.01,
+        "ratio_fom_inv_s": 1491.8
+      },
+      "ratio_se_reduction_factor": 77.09,
+      "ratio_fom_gain_factor": 6267.4,
+      "mean_ratio_all_shells_0p75_4p75cm": 0.955043,
+      "radii_cm": [
+        0.75,
+        1.25,
+        1.75,
+        2.25,
+        2.75,
+        3.25,
+        3.75,
+        4.25,
+        4.75
+      ],
+      "radial_paired_mean_ratio": [
+        0.963708,
+        0.960849,
+        0.958353,
+        0.956214,
+        0.954296,
+        0.952581,
+        0.951083,
+        0.949757,
+        0.948543
+      ],
+      "radial_paired_se_ratio": [
+        1.6e-05,
+        3.4e-05,
+        4e-05,
+        2.9e-05,
+        6e-05,
+        5.4e-05,
+        7.5e-05,
+        7.4e-05,
+        7.6e-05
+      ],
+      "radial_paired_pearson_rho": [
+        0.999597,
+        0.998778,
+        0.999214,
+        0.999778,
+        0.999208,
+        0.999261,
+        0.998982,
+        0.998444,
+        0.999437
+      ]
+    },
+    "Yb169_Model4140__PMMA_TG186": {
+      "source_model_id": "Yb169_Model4140",
+      "medium": "PMMA_TG186",
+      "n_batches": 10,
+      "histories_per_batch_paired": 1000000,
+      "histories_per_batch_unpaired_total": 1000000,
+      "r_2p25cm_paired": {
+        "mean_ratio": 0.85046,
+        "se_ratio_empirical": 0.00020600721117482854,
+        "rel_se_ratio_pct": 0.024223,
+        "ci95_ratio": [
+          0.849994,
+          0.850926
+        ],
+        "pearson_rho": 0.964666,
+        "cov_dmm_dwm": 2.312063671217561e-34,
+        "rel_se_prop_with_cov_pct": 0.02425,
+        "rel_se_prop_no_cov_pct": 0.113825,
+        "total_wall_time_s": 114.67,
+        "ratio_fom_inv_s": 148625.9
+      },
+      "r_2p25cm_unpaired_equal_cost": {
+        "mean_ratio": 0.848633,
+        "se_ratio_empirical": 0.003445616820730193,
+        "rel_se_ratio_pct": 0.406019,
+        "ci95_ratio": [
+          0.840839,
+          0.856428
+        ],
+        "pearson_rho": -0.496722,
+        "cov_dmm_dwm": -9.719793674158291e-34,
+        "rel_se_prop_with_cov_pct": 0.403885,
+        "rel_se_prop_no_cov_pct": 0.332891,
+        "total_wall_time_s": 119.2,
+        "ratio_fom_inv_s": 508.9
+      },
+      "ratio_se_reduction_factor": 16.76,
+      "ratio_fom_gain_factor": 292.1,
+      "mean_ratio_all_shells_0p75_4p75cm": 0.846287,
+      "radii_cm": [
+        0.75,
+        1.25,
+        1.75,
+        2.25,
+        2.75,
+        3.25,
+        3.75,
+        4.25,
+        4.75
+      ],
+      "radial_paired_mean_ratio": [
+        0.877792,
+        0.867517,
+        0.858617,
+        0.85046,
+        0.843485,
+        0.837537,
+        0.831972,
+        0.826724,
+        0.822479
+      ],
+      "radial_paired_se_ratio": [
+        5.7e-05,
+        0.000116,
+        0.000154,
+        0.000206,
+        0.000196,
+        0.000156,
+        0.000192,
+        0.000238,
+        0.000313
+      ],
+      "radial_paired_pearson_rho": [
+        0.997836,
+        0.989812,
+        0.990041,
+        0.964666,
+        0.97133,
+        0.991291,
+        0.982925,
+        0.983931,
+        0.98442
+      ]
+    },
+    "Yb169_Model4140__TG186_CorticalBone": {
+      "source_model_id": "Yb169_Model4140",
+      "medium": "TG186_CorticalBone",
+      "n_batches": 10,
+      "histories_per_batch_paired": 1000000,
+      "histories_per_batch_unpaired_total": 1000000,
+      "r_2p25cm_paired": {
+        "mean_ratio": 1.993271,
+        "se_ratio_empirical": 0.0019716416589612065,
+        "rel_se_ratio_pct": 0.098915,
+        "ci95_ratio": [
+          1.988811,
+          1.997731
+        ],
+        "pearson_rho": 0.712604,
+        "cov_dmm_dwm": 4.7076163918501506e-34,
+        "rel_se_prop_with_cov_pct": 0.098959,
+        "rel_se_prop_no_cov_pct": 0.183849,
+        "total_wall_time_s": 93.93,
+        "ratio_fom_inv_s": 10881.1
+      },
+      "r_2p25cm_unpaired_equal_cost": {
+        "mean_ratio": 1.991851,
+        "se_ratio_empirical": 0.006855760376887053,
+        "rel_se_ratio_pct": 0.34419,
+        "ci95_ratio": [
+          1.976342,
+          2.00736
+        ],
+        "pearson_rho": -0.169677,
+        "cov_dmm_dwm": -3.339776515588217e-34,
+        "rel_se_prop_with_cov_pct": 0.343264,
+        "rel_se_prop_no_cov_pct": 0.317433,
+        "total_wall_time_s": 98.75,
+        "ratio_fom_inv_s": 854.8
+      },
+      "ratio_se_reduction_factor": 3.48,
+      "ratio_fom_gain_factor": 12.7,
+      "mean_ratio_all_shells_0p75_4p75cm": 1.953001,
+      "radii_cm": [
+        0.75,
+        1.25,
+        1.75,
+        2.25,
+        2.75,
+        3.25,
+        3.75,
+        4.25,
+        4.75
+      ],
+      "radial_paired_mean_ratio": [
+        2.32554,
+        2.214721,
+        2.096267,
+        1.993271,
+        1.904029,
+        1.833923,
+        1.776406,
+        1.73337,
+        1.69948
+      ],
+      "radial_paired_se_ratio": [
+        0.000732,
+        0.000888,
+        0.001339,
+        0.001972,
+        0.001992,
+        0.00225,
+        0.002375,
+        0.002063,
+        0.002274
+      ],
+      "radial_paired_pearson_rho": [
+        0.956849,
+        0.925031,
+        0.893223,
+        0.712604,
+        0.524242,
+        0.485261,
+        0.715601,
+        0.771227,
+        0.722538
+      ]
+    }
+  },
+  "explicit_water_cavities_in_cortical_bone": {
+    "Ir192_TG186": {
+      "thick_0p1mm": {
+        "cavity_thickness_mm": 0.1,
+        "cavity_half_thickness_mm": 0.05,
+        "n_batches": 5,
+        "histories_per_batch": 1000000,
+        "bone_dose_mean": 3.256425921339142e-14,
+        "water_cavity_dose_mean": 3.295685816729143e-14,
+        "ratio_D_bone_over_D_water_cavity": 0.9881,
+        "se_ratio": 0.0173,
+        "ci95_ratio": [
+          0.9401,
+          1.036
+        ]
+      },
+      "thick_0p5mm": {
+        "cavity_thickness_mm": 0.5,
+        "cavity_half_thickness_mm": 0.25,
+        "n_batches": 5,
+        "histories_per_batch": 1000000,
+        "bone_dose_mean": 3.225537211958686e-14,
+        "water_cavity_dose_mean": 3.1727679331215843e-14,
+        "ratio_D_bone_over_D_water_cavity": 1.0166,
+        "se_ratio": 0.0043,
+        "ci95_ratio": [
+          1.0047,
+          1.0286
+        ]
+      },
+      "thick_2p0mm": {
+        "cavity_thickness_mm": 2.0,
+        "cavity_half_thickness_mm": 1.0,
+        "n_batches": 5,
+        "histories_per_batch": 1000000,
+        "bone_dose_mean": 3.220603548067559e-14,
+        "water_cavity_dose_mean": 3.157623831743053e-14,
+        "ratio_D_bone_over_D_water_cavity": 1.0199,
+        "se_ratio": 0.0043,
+        "ci95_ratio": [
+          1.0081,
+          1.0318
+        ]
+      },
+      "thick_10p0mm": {
+        "cavity_thickness_mm": 10.0,
+        "cavity_half_thickness_mm": 5.0,
+        "n_batches": 5,
+        "histories_per_batch": 1000000,
+        "bone_dose_mean": 3.161836136496799e-14,
+        "water_cavity_dose_mean": 3.081279042530329e-14,
+        "ratio_D_bone_over_D_water_cavity": 1.0261,
+        "se_ratio": 0.0026,
+        "ci95_ratio": [
+          1.0189,
+          1.0334
+        ]
+      }
+    },
+    "Yb169_Model4140": {
+      "thick_0p1mm": {
+        "cavity_thickness_mm": 0.1,
+        "cavity_half_thickness_mm": 0.05,
+        "n_batches": 5,
+        "histories_per_batch": 1000000,
+        "bone_dose_mean": 1.0849999698057401e-14,
+        "water_cavity_dose_mean": 6.670870436560008e-15,
+        "ratio_D_bone_over_D_water_cavity": 1.6265,
+        "se_ratio": 0.0519,
+        "ci95_ratio": [
+          1.4823,
+          1.7707
+        ]
+      },
+      "thick_0p5mm": {
+        "cavity_thickness_mm": 0.5,
+        "cavity_half_thickness_mm": 0.25,
+        "n_batches": 5,
+        "histories_per_batch": 1000000,
+        "bone_dose_mean": 1.0813564257723883e-14,
+        "water_cavity_dose_mean": 5.65316834754304e-15,
+        "ratio_D_bone_over_D_water_cavity": 1.9128,
+        "se_ratio": 0.0092,
+        "ci95_ratio": [
+          1.8874,
+          1.9382
+        ]
+      },
+      "thick_2p0mm": {
+        "cavity_thickness_mm": 2.0,
+        "cavity_half_thickness_mm": 1.0,
+        "n_batches": 5,
+        "histories_per_batch": 1000000,
+        "bone_dose_mean": 1.0731746031884136e-14,
+        "water_cavity_dose_mean": 5.504091763218018e-15,
+        "ratio_D_bone_over_D_water_cavity": 1.9498,
+        "se_ratio": 0.0079,
+        "ci95_ratio": [
+          1.9277,
+          1.9718
+        ]
+      },
+      "thick_10p0mm": {
+        "cavity_thickness_mm": 10.0,
+        "cavity_half_thickness_mm": 5.0,
+        "n_batches": 5,
+        "histories_per_batch": 1000000,
+        "bone_dose_mean": 1.0579860871902479e-14,
+        "water_cavity_dose_mean": 5.6046418287609685e-15,
+        "ratio_D_bone_over_D_water_cavity": 1.8877,
+        "se_ratio": 0.0083,
+        "ci95_ratio": [
+          1.8648,
+          1.9106
+        ]
+      }
+    }
+  },
+  "independent_egsnrc_cortical_bone_check": {
+    "Ir192_TG186": {
+      "medium_egsnrc": "CORTICAL_BONE_WW86 (density 1.92 g/cm3 vs TG186_CorticalBone ICRU46)",
+      "radii_cm": [
+        0.75,
+        1.25,
+        1.75,
+        2.25,
+        2.75,
+        3.25,
+        3.75,
+        4.25,
+        4.75
+      ],
+      "egsnrc_ratio_Dmm_over_Dwm": [
+        0.98527,
+        1.00209,
+        1.018,
+        1.0344,
+        1.05059,
+        1.06684,
+        1.08235,
+        1.09776,
+        1.11096
+      ],
+      "egsnrc_ratio_at_2p25cm": 1.0344,
+      "egsnrc_mean_ratio_0p75_4p75cm": 1.04981
+    },
+    "Yb169_Model4140": {
+      "medium_egsnrc": "CORTICAL_BONE_WW86 (density 1.92 g/cm3 vs TG186_CorticalBone ICRU46)",
+      "radii_cm": [
+        0.75,
+        1.25,
+        1.75,
+        2.25,
+        2.75,
+        3.25,
+        3.75,
+        4.25,
+        4.75
+      ],
+      "egsnrc_ratio_Dmm_over_Dwm": [
+        2.32597,
+        2.21526,
+        2.08751,
+        1.9864,
+        1.90078,
+        1.83241,
+        1.77632,
+        1.73372,
+        1.69958
+      ],
+      "egsnrc_ratio_at_2p25cm": 1.9864,
+      "egsnrc_mean_ratio_0p75_4p75cm": 1.95088
+    }
+  },
+  "muen_subnodes_and_edge_audit": {
+    "subnode_generation_source": "Log-log interpolation of native OpenTOPAS NIST elemental Muen.dat with 12 log-spaced sub-nodes per interval (eliminates Jensen mixture-sum nonlinearity error; does not independently re-measure NIST cross sections).",
+    "edge_checks_in_Muen_dat": {
+      "P_K": {
+        "Z": 15,
+        "edge_keV": 2.1455,
+        "duplicate_nodes_in_Muen_dat": 2,
+        "values": [
+          [
+            2.1455,
+            247.3
+          ],
+          [
+            2.1455,
+            2343.0
+          ]
+        ]
+      },
+      "Ar_K": {
+        "Z": 18,
+        "edge_keV": 3.2029,
+        "duplicate_nodes_in_Muen_dat": 2,
+        "values": [
+          [
+            3.2029,
+            140.3
+          ],
+          [
+            3.2029,
+            1153.0
+          ]
+        ]
+      },
+      "Ca_K": {
+        "Z": 20,
+        "edge_keV": 4.0381,
+        "duplicate_nodes_in_Muen_dat": 2,
+        "values": [
+          [
+            4.0381,
+            116.6
+          ],
+          [
+            4.0381,
+            888.7
+          ]
+        ]
+      },
+      "Ag_K": {
+        "Z": 47,
+        "edge_keV": 25.514,
+        "duplicate_nodes_in_Muen_dat": 2,
+        "values": [
+          [
+            25.514,
+            8.534
+          ],
+          [
+            25.514,
+            20.31
+          ]
+        ]
+      },
+      "I_K": {
+        "Z": 53,
+        "edge_keV": 33.169,
+        "duplicate_nodes_in_Muen_dat": 2,
+        "values": [
+          [
+            33.1694,
+            5.744
+          ],
+          [
+            33.1694,
+            11.88
+          ]
+        ]
+      }
+    },
+    "argon_k_edge_dryair_check": {
+      "below_exact": 132.800527,
+      "below_table": 132.8005,
+      "below_rel_err_pct": 2e-05,
+      "above_exact": 145.79043,
+      "above_table": 145.7904,
+      "above_rel_err_pct": 2e-05
+    },
+    "independent_clrp_xcom_water_comparison": {
+      "10.0keV": {
+        "topas_muen": 4.943388,
+        "egsnrc_xcom_muen": 4.9482,
+        "diff_pct": -0.097
+      },
+      "20.0keV": {
+        "topas_muen": 0.550274,
+        "egsnrc_xcom_muen": 0.551102,
+        "diff_pct": -0.15
+      },
+      "27.472keV": {
+        "topas_muen": 0.204413,
+        "egsnrc_xcom_muen": 0.203868,
+        "diff_pct": 0.267
+      },
+      "35.492keV": {
+        "topas_muen": 0.096839,
+        "egsnrc_xcom_muen": 0.095743,
+        "diff_pct": 1.145
+      },
+      "50.0keV": {
+        "topas_muen": 0.042232,
+        "egsnrc_xcom_muen": 0.042346,
+        "diff_pct": -0.269
+      },
+      "63.12keV": {
+        "topas_muen": 0.030717,
+        "egsnrc_xcom_muen": 0.030215,
+        "diff_pct": 1.662
+      },
+      "100.0keV": {
+        "topas_muen": 0.025461,
+        "egsnrc_xcom_muen": 0.025429,
+        "diff_pct": 0.127
+      },
+      "150.0keV": {
+        "topas_muen": 0.027641,
+        "egsnrc_xcom_muen": 0.027606,
+        "diff_pct": 0.129
+      },
+      "300.0keV": {
+        "topas_muen": 0.031923,
+        "egsnrc_xcom_muen": 0.031917,
+        "diff_pct": 0.02
+      },
+      "356.0keV": {
+        "topas_muen": 0.032432,
+        "egsnrc_xcom_muen": 0.032464,
+        "diff_pct": -0.099
+      },
+      "500.0keV": {
+        "topas_muen": 0.032988,
+        "egsnrc_xcom_muen": 0.032961,
+        "diff_pct": 0.08
+      },
+      "1000.0keV": {
+        "topas_muen": 0.031031,
+        "egsnrc_xcom_muen": 0.030995,
+        "diff_pct": 0.115
+      }
+    },
+    "independent_clrp_xcom_air_comparison": {
+      "10.0keV": {
+        "topas_muen": 4.742038,
+        "egsnrc_xcom_muen": 4.738962,
+        "diff_pct": 0.065
+      },
+      "20.0keV": {
+        "topas_muen": 0.538873,
+        "egsnrc_xcom_muen": 0.5396,
+        "diff_pct": -0.135
+      },
+      "27.472keV": {
+        "topas_muen": 0.201751,
+        "egsnrc_xcom_muen": 0.200783,
+        "diff_pct": 0.482
+      },
+      "35.492keV": {
+        "topas_muen": 0.09566,
+        "egsnrc_xcom_muen": 0.094416,
+        "diff_pct": 1.317
+      },
+      "50.0keV": {
+        "topas_muen": 0.04097,
+        "egsnrc_xcom_muen": 0.041065,
+        "diff_pct": -0.232
+      },
+      "63.12keV": {
+        "topas_muen": 0.029094,
+        "egsnrc_xcom_muen": 0.028534,
+        "diff_pct": 1.964
+      },
+      "100.0keV": {
+        "topas_muen": 0.023253,
+        "egsnrc_xcom_muen": 0.02322,
+        "diff_pct": 0.143
+      },
+      "150.0keV": {
+        "topas_muen": 0.024957,
+        "egsnrc_xcom_muen": 0.024917,
+        "diff_pct": 0.159
+      },
+      "300.0keV": {
+        "topas_muen": 0.028724,
+        "egsnrc_xcom_muen": 0.028687,
+        "diff_pct": 0.13
+      },
+      "356.0keV": {
+        "topas_muen": 0.029179,
+        "egsnrc_xcom_muen": 0.029271,
+        "diff_pct": -0.313
+      },
+      "500.0keV": {
+        "topas_muen": 0.029661,
+        "egsnrc_xcom_muen": 0.029678,
+        "diff_pct": -0.057
+      },
+      "1000.0keV": {
+        "topas_muen": 0.027888,
+        "egsnrc_xcom_muen": 0.027896,
+        "diff_pct": -0.027
+      }
+    },
+    "max_abs_diff_water_vs_clrp_xcom_10_1000keV_pct": 1.662,
+    "max_abs_diff_air_vs_clrp_xcom_10_1000keV_pct": 1.964
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,437 @@
+{
+  "generated_utc": "2026-12-30T00:54:11.830280+00:00",
+  "total_elapsed_s": 145.95,
+  "pytest_summary": "60/60 PASSED (-W error; failures=0, errors=0, skipped=0)",
+  "pytest_passed": true,
+  "registration_3d": {
+    "status": "PASS",
+    "vtk_3d_available": true,
+    "vtk_version": "9.7.3",
+    "pyvista_version": "0.49.3",
+    "criteria": {
+      "max_landmark_err_mm": 0.01,
+      "max_probe_err_gy": 0.0001,
+      "max_isosurface_radius_err_mm": 0.15
+    },
+    "max_landmark_err_mm": 0.0,
+    "max_probe_err_gy": 5e-08,
+    "landmarks_probe_audit": {
+      "LM_Left_PosX": {
+        "expected_lps_mm": [
+          15.0,
+          -5.0,
+          3.0
+        ],
+        "expected_gy": 20.0,
+        "probed_gy": 20.0,
+        "abs_err_gy": 0.0
+      },
+      "LM_Post_PosY": {
+        "expected_lps_mm": [
+          -9.0,
+          17.5,
+          -6.0
+        ],
+        "expected_gy": 0.052907,
+        "probed_gy": 0.052907,
+        "abs_err_gy": 0.0
+      },
+      "LM_Sup_PosZ": {
+        "expected_lps_mm": [
+          5.0,
+          7.5,
+          15.0
+        ],
+        "expected_gy": 2.59514,
+        "probed_gy": 2.59514,
+        "abs_err_gy": 5e-08
+      },
+      "LM_OriginRef": {
+        "expected_lps_mm": [
+          -19.0,
+          -25.0,
+          -15.0
+        ],
+        "expected_gy": 0.001366,
+        "probed_gy": 0.001366,
+        "abs_err_gy": 0.0
+      }
+    },
+    "landmarks_3d_mesh_audit": {
+      "LM_Left_PosX": {
+        "mesh_center_lps_mm": [
+          15.0,
+          -5.0,
+          3.0
+        ],
+        "err_mm": 0.0,
+        "n_points": 150
+      },
+      "LM_Post_PosY": {
+        "mesh_center_lps_mm": [
+          -9.0,
+          17.5,
+          -6.0
+        ],
+        "err_mm": 0.0,
+        "n_points": 150
+      },
+      "LM_Sup_PosZ": {
+        "mesh_center_lps_mm": [
+          5.0,
+          7.5,
+          15.0
+        ],
+        "err_mm": 0.0,
+        "n_points": 150
+      },
+      "LM_OriginRef": {
+        "mesh_center_lps_mm": [
+          -19.0,
+          -25.0,
+          -15.0
+        ],
+        "err_mm": 0.0,
+        "n_points": 150
+      }
+    },
+    "isosurface_10gy_audit": {
+      "level_gy": 10.0,
+      "true_radius_mm": 11.6558,
+      "mesh_mean_radius_mm": 11.6433,
+      "radius_err_mm": 0.0125,
+      "max_vertex_dose_err_gy": 0.0,
+      "max_vertex_dose_err_pct": 0.0
+    },
+    "rtdose_roundtrip_audit": {
+      "frame_of_reference_match": true,
+      "origin_err_mm": 0.0,
+      "spacing_err_mm": 0.0,
+      "max_voxel_diff_gy": 0.0
+    },
+    "elapsed_s": 0.03
+  },
+  "gui_cli_parity": {
+    "status": "PASS",
+    "hdr_status": "PASS",
+    "ldr_status": "PASS",
+    "cases": {
+      "HDR_Shielded_GYN": {
+        "status": "PASS",
+        "roi_checked": "HR-CTV",
+        "pcf_normalized_exact_match": true,
+        "tg43_d90_gui_gy": 7.0648,
+        "tg43_d90_cli_gy": 7.065,
+        "tg43_d90_abs_diff_gy": 0.00024,
+        "mc_histories": 200000,
+        "mc_wall_time_s": 16.31,
+        "mc_dmm_d90_gui_gy": 6.6778,
+        "mc_dmm_d90_cli_gy": 6.6778,
+        "mc_dmm_d90_diff_pct": 0.0,
+        "mc_target_mean_diff_pct": 0.002,
+        "gui_worker_summary": "WSL OpenTOPAS PASS: S_K_MC=1.1917e-13 Gy*cm^2/hist (cached, SEM=2.207%) | MBDCA=200,000 hist (15.3s, omitted_hits=0)",
+        "dossier_exported_files": [
+          "topas_brachy_dossier_report.pdf",
+          "topas_brachy_gec_estro_dvh.csv",
+          "topas_brachy_rtdose.dcm"
+        ]
+      },
+      "LDR_Prostate_27Seed_ISA": {
+        "status": "PASS",
+        "roi_checked": "Target",
+        "pcf_normalized_exact_match": true,
+        "tg43_d90_gui_gy": 74.8206,
+        "tg43_d90_cli_gy": 74.821,
+        "tg43_d90_abs_diff_gy": 0.00039,
+        "mc_histories": 200000,
+        "mc_wall_time_s": 17.13,
+        "mc_dmm_d90_gui_gy": 66.6362,
+        "mc_dmm_d90_cli_gy": 66.6362,
+        "mc_dmm_d90_diff_pct": 0.0,
+        "mc_target_mean_diff_pct": 0.0,
+        "gui_worker_summary": "WSL OpenTOPAS PASS: S_K_MC=3.4175e-14 Gy*cm^2/hist (cached, SEM=0.577%) | MBDCA=200,000 hist (16.2s, omitted_hits=0)",
+        "dossier_exported_files": [
+          "topas_brachy_dossier_report.pdf",
+          "topas_brachy_gec_estro_dvh.csv",
+          "topas_brachy_rtdose.dcm"
+        ]
+      }
+    },
+    "ui_responsiveness_during_mc": {
+      "HDR_Shielded_GYN": {
+        "n_ticks": 254,
+        "target_interval_ms": 50.0,
+        "median_tick_ms": 61.61,
+        "p95_tick_ms": 75.88,
+        "max_tick_ms": 198.41,
+        "ui_responsive_under_100ms_p95": true
+      },
+      "LDR_Prostate_27Seed_ISA": {
+        "n_ticks": 269,
+        "target_interval_ms": 50.0,
+        "median_tick_ms": 61.54,
+        "p95_tick_ms": 76.24,
+        "max_tick_ms": 80.46,
+        "ui_responsive_under_100ms_p95": true
+      }
+    }
+  },
+  "performance_benchmarks": {
+    "repetitions": 5,
+    "hardware": {
+      "os": "Windows 11 (10.0.26300)",
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "ram_total_gb": 95.7,
+      "python": "3.13.3",
+      "topas_brachy": "2.0.0",
+      "vtk": "9.7.3",
+      "pyvista": "0.49.3"
+    },
+    "hdr_case_load_plus_tg43_plus_3d_ms": {
+      "mean": 1569.5,
+      "sd": 19.5,
+      "all": [
+        1592.6,
+        1553.5,
+        1555.5,
+        1557.0,
+        1588.9
+      ]
+    },
+    "ldr_27seed_load_plus_tg43_plus_3d_ms": {
+      "mean": 2566.2,
+      "sd": 73.5,
+      "all": [
+        2602.5,
+        2643.3,
+        2446.4,
+        2570.0,
+        2568.5
+      ]
+    },
+    "vtk_3d_interactive_rotate_frame_ms": {
+      "mean": 4.49,
+      "sd": 1.03,
+      "fps_est": 222.8
+    },
+    "process_ram_mb_before": 577.5,
+    "process_ram_mb_after": 580.4,
+    "process_ram_delta_mb": 2.9
+  },
+  "live_captures": {
+    "v2_hdr_shielded_dark_full": {
+      "file": "v2_hdr_shielded_dark_full.png",
+      "size": [
+        3200,
+        1920
+      ],
+      "theme": "dark",
+      "case": "HDR Shielded GYN (MBDCA Dm,m)",
+      "camera": {
+        "available": true,
+        "position": [
+          309.096,
+          309.096,
+          309.096
+        ],
+        "focal_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "view_angle": 25.424
+      }
+    },
+    "v2_hdr_shielded_dark_3d_max": {
+      "file": "v2_hdr_shielded_dark_3d_max.png",
+      "size": [
+        3200,
+        1920
+      ],
+      "theme": "dark",
+      "case": "HDR Shielded GYN 3D Maximized + 4D Pose",
+      "camera": {
+        "available": true,
+        "position": [
+          309.096,
+          309.096,
+          309.096
+        ],
+        "focal_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "view_angle": 22.108
+      }
+    },
+    "v2_hdr_shielded_light_full": {
+      "file": "v2_hdr_shielded_light_full.png",
+      "size": [
+        3200,
+        1920
+      ],
+      "theme": "light",
+      "case": "HDR Shielded GYN Light Theme",
+      "camera": {
+        "available": true,
+        "position": [
+          309.096,
+          309.096,
+          309.096
+        ],
+        "focal_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "view_angle": 30.0
+      }
+    },
+    "v2_akbari_tc6_58seed_dark_full": {
+      "file": "v2_akbari_tc6_58seed_dark_full.png",
+      "size": [
+        3200,
+        1920
+      ],
+      "theme": "dark",
+      "case": "WG-DCAB TC6 58-Seed Prostate + Calcification (MBDCA Dm,m, Rx=144 Gy)",
+      "camera": {
+        "available": true,
+        "position": [
+          369.297,
+          494.297,
+          -344.517
+        ],
+        "focal_point": [
+          -1.186,
+          123.814,
+          -715.0
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "view_angle": 16.216
+      }
+    },
+    "v2_akbari_tc6_58seed_dark_3d_max": {
+      "file": "v2_akbari_tc6_58seed_dark_3d_max.png",
+      "size": [
+        3200,
+        1920
+      ],
+      "theme": "dark",
+      "case": "WG-DCAB TC6 58-Seed 3D Maximized (Rx=144 Gy)",
+      "camera": {
+        "available": true,
+        "position": [
+          369.297,
+          494.297,
+          -344.517
+        ],
+        "focal_point": [
+          -1.186,
+          123.814,
+          -715.0
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "view_angle": 15.789
+      }
+    },
+    "v2_ldr_27seed_dark_full": {
+      "file": "v2_ldr_27seed_dark_full.png",
+      "size": [
+        3200,
+        1920
+      ],
+      "theme": "dark",
+      "case": "Synthetic 27-Seed LDR Prostate + Calcification (MBDCA Dm,m)",
+      "camera": {
+        "available": true,
+        "position": [
+          175.278,
+          175.278,
+          175.543
+        ],
+        "focal_point": [
+          0.0,
+          0.0,
+          0.264
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "view_angle": 30.0
+      }
+    }
+  },
+  "workflow_capability_comparison": {
+    "disclaimer": "Automated architectural & documented workflow comparison ONLY (not a human-subject usability study).",
+    "tools": [
+      {
+        "tool": "topas_brachy v2.0 (this work)",
+        "engine": "OpenTOPAS / Geant4 11.1.3",
+        "interface": "Unified PySide6 Qt6 + VTK/PyVistaQt 3D GUI & CLI (shared Python core)",
+        "dicom_import_export": "CT + RTSTRUCT + RTPLAN + RTDOSE (LPS FrameOfReferenceUID guarded)",
+        "hdr_and_ldr": "Both HDR (Ir-192, Co-60, Yb-169 + 3 GYN applicators) & LDR (I-125, Pd-103, ISA-ON)",
+        "paired_dual_tle": "Built-in single-run paired Dm,m + Dw,m + Analog CPE advisor",
+        "interactive_3d": "Yes (VTK/PyVistaQt: anatomy, applicator/shield, 4D pose animation, LDR seeds, isodose, clipping)",
+        "documented_gui_actions_dicom_to_dvh": 5
+      },
+      {
+        "tool": "Manual OpenTOPAS PCF workflow",
+        "engine": "OpenTOPAS / Geant4",
+        "interface": "Manual text PCF + custom external Python/DICOM scripts",
+        "dicom_import_export": "Manual TsDicomPatient setup + manual RTDOSE scaling scripts",
+        "hdr_and_ldr": "User-authored source & dwell/seed transforms per case",
+        "paired_dual_tle": "Manual scorer setup & separate cross-section table prep",
+        "interactive_3d": "Geant4 OpenGL/HepRep viewer (non-interactive DVH/MPR)",
+        "documented_gui_actions_dicom_to_dvh": "N/A (multi-script CLI/manual editing)"
+      },
+      {
+        "tool": "eb_gui / egs_brachy (Akbari et al., 2026; Chamberland et al., 2016)",
+        "engine": "EGSnrc / egs_brachy",
+        "interface": "3D Slicer extension (eb_gui) + EGSnrc backend",
+        "dicom_import_export": "CT + RTSTRUCT + RTPLAN + 3ddose/RTDOSE via Slicer",
+        "hdr_and_ldr": "Extensive CLRP HDR & LDR catalog with egsphant + ISA",
+        "paired_dual_tle": "Single-medium muen scoring per run (separate Dm,m / Dw,m runs)",
+        "interactive_3d": "Yes (via 3D Slicer platform)",
+        "documented_gui_actions_dicom_to_dvh": "Multi-module 3D Slicer workflow (documented in Akbari et al., 2026)"
+      },
+      {
+        "tool": "TOPAS Brachytherapy Extensions (Berumen et al., 2021; Poher et al., 2023)",
+        "engine": "TOPAS / Geant4",
+        "interface": "Parameter-file / C++ scorer extensions (no standalone clinical-style GUI)",
+        "dicom_import_export": "TOPAS TsDicomPatient + external analysis scripts",
+        "hdr_and_ldr": "HDR & LDR source/TLE extensions",
+        "paired_dual_tle": "Single TLE scorer (Berumen et al., 2021); custom C++ extensions",
+        "interactive_3d": "Geant4 viewer only",
+        "documented_gui_actions_dicom_to_dvh": "N/A (scripted CLI/PCF)"
+      }
+    ]
+  },
+  "overall_status": "PASS"
+}

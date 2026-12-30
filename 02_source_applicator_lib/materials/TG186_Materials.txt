@@ -1,0 +1,162 @@
+# SPDX-License-Identifier: MIT
+# NON-CLINICAL RESEARCH & EDUCATIONAL GEOMETRY/DATA ONLY (ZERO-PHI)
+# ==============================================================================
+# topas_brachy — Standard Brachytherapy Material Library (TG-43U1 / TG-186 / ICRU-44)
+# Sources:
+#   - Rivard et al., Med. Phys. 31(3), 633-674 (2004) [TG-43U1]
+#   - Beaulieu et al., Med. Phys. 39(10), 6208-6236 (2012) [AAPM TG-186]
+#   - Ballester et al., Med. Phys. 42(6), 3048-3062 (2015) [WG-MBDCA]
+#   - Safigholi et al., Med. Phys. 50(3), 1928-1941 (2023) [CLRP TG-43v2]
+#   - ICRU Report 44 (1989) Tissue Substitutes in Radiation Dosimetry
+# ==============================================================================
+
+# --- Reference Water & Air Media ---
+# TG-43U1 liquid water at 22 deg C (rho = 0.998 g/cm3)
+sv:Ma/WaterTG43/Components = 2 "Hydrogen" "Oxygen"
+uv:Ma/WaterTG43/Fractions  = 2 0.111898 0.888102
+d:Ma/WaterTG43/Density     = 0.998 g/cm3
+d:Ma/WaterTG43/MeanExcitationEnergy = 78.0 eV
+
+# TG-43U1 40% relative humidity air (rho = 1.20 mg/cm3)
+sv:Ma/AirTG43/Components = 5 "Hydrogen" "Carbon" "Nitrogen" "Oxygen" "Argon"
+uv:Ma/AirTG43/Fractions  = 5 0.000732 0.000123 0.750325 0.236077 0.012743
+d:Ma/AirTG43/Density     = 1.20 mg/cm3
+
+# TG-43U1 dry air for air-kerma strength S_K (rho = 1.196 mg/cm3)
+sv:Ma/DryAirTG43/Components = 4 "Carbon" "Nitrogen" "Oxygen" "Argon"
+uv:Ma/DryAirTG43/Fractions  = 4 0.000124 0.755268 0.231781 0.012827
+d:Ma/DryAirTG43/Density     = 1.196 mg/cm3
+
+# Ultra-low-density dry air approximating vacuum for perturbation-free S_K scoring
+sv:Ma/VacuumDryAir/Components = 4 "Carbon" "Nitrogen" "Oxygen" "Argon"
+uv:Ma/VacuumDryAir/Fractions  = 4 0.000124 0.755268 0.231781 0.012827
+d:Ma/VacuumDryAir/Density     = 1.20e-10 mg/cm3
+
+# --- Source Encapsulation, Core & Cable Alloys ---
+# AISI 316L Stainless Steel (CLRP / TG-186 standard, rho = 8.06 g/cm3)
+sv:Ma/SS316L_CLRP/Components = 6 "Silicon" "Chromium" "Manganese" "Iron" "Nickel" "Molybdenum"
+uv:Ma/SS316L_CLRP/Fractions  = 6 0.007 0.170 0.010 0.668 0.120 0.025
+d:Ma/SS316L_CLRP/Density     = 8.06 g/cm3
+
+# AISI 316L Stainless Steel (rho = 8.00 g/cm3 — TG-186 applicator probe)
+sv:Ma/SS316L_800/Components = 7 "Phosphorus" "Carbon" "Silicon" "Manganese" "Nickel" "Chromium" "Iron"
+uv:Ma/SS316L_800/Fractions  = 7 0.00045 0.00080 0.01000 0.02000 0.09500 0.19000 0.68375
+d:Ma/SS316L_800/Density     = 8.00 g/cm3
+
+# AISI 316L Stainless Steel (rho = 7.80 g/cm3 — BEBIG cable & Yb-169 4140 capsule)
+sv:Ma/SS316L_780/Components = 6 "Silicon" "Chromium" "Manganese" "Iron" "Nickel" "Molybdenum"
+uv:Ma/SS316L_780/Fractions  = 6 0.007 0.170 0.010 0.668 0.120 0.025
+d:Ma/SS316L_780/Density     = 7.80 g/cm3
+
+# AISI 316L Stainless Steel woven cable (rho = 6.90 g/cm3 — GK60M21 / Yb-169 cable)
+sv:Ma/SS316L_690/Components = 6 "Silicon" "Chromium" "Manganese" "Iron" "Nickel" "Molybdenum"
+uv:Ma/SS316L_690/Fractions  = 6 0.007 0.170 0.010 0.668 0.120 0.025
+d:Ma/SS316L_690/Density     = 6.90 g/cm3
+
+# TG-186 Capsule Steel (rho = 8.02 g/cm3) & Cable Steel (rho = 5.00 g/cm3)
+sv:Ma/TG186CapsuleSteel/Components = 5 "Nickel" "Iron" "Manganese" "Chromium" "Silicon"
+uv:Ma/TG186CapsuleSteel/Fractions  = 5 0.12 0.68 0.02 0.17 0.01
+d:Ma/TG186CapsuleSteel/Density     = 8.02 g/cm3
+
+sv:Ma/TG186CableSteel/Components = 5 "Nickel" "Iron" "Manganese" "Chromium" "Silicon"
+uv:Ma/TG186CableSteel/Fractions  = 5 0.12 0.68 0.02 0.17 0.01
+d:Ma/TG186CableSteel/Density     = 5.00 g/cm3
+
+# AISI 304 Stainless Steel cable (rho = 5.60 g/cm3 — GammaMed Plus cable)
+sv:Ma/SS304_Cable560/Components = 5 "Nickel" "Silicon" "Chromium" "Manganese" "Iron"
+uv:Ma/SS304_Cable560/Fractions  = 5 0.10 0.01 0.19 0.02 0.68
+d:Ma/SS304_Cable560/Density     = 5.60 g/cm3
+
+# Nitinol Ti44.4Ni55.6 (rho = 6.50 g/cm3 — Varian VariSource VS2000)
+sv:Ma/Nitinol_VS2000/Components = 2 "Nickel" "Titanium"
+uv:Ma/Nitinol_VS2000/Fractions  = 2 0.556 0.444
+d:Ma/Nitinol_VS2000/Density     = 6.50 g/cm3
+
+# --- Applicator & Shielding Materials ---
+# Densimet D176 Tungsten Alloy (rho = 17.6 g/cm3 — WG-MBDCA / TG-186 shield)
+sv:Ma/DensimetD176/Components = 3 "Iron" "Nickel" "Tungsten"
+uv:Ma/DensimetD176/Fractions  = 3 0.025 0.050 0.925
+d:Ma/DensimetD176/Density     = 17.6 g/cm3
+
+# PMMA (Polymethyl methacrylate, C5H8O2, rho = 1.19 g/cm3)
+sv:Ma/PMMA_TG186/Components = 3 "Hydrogen" "Carbon" "Oxygen"
+uv:Ma/PMMA_TG186/Fractions  = 3 0.080538 0.599848 0.319614
+d:Ma/PMMA_TG186/Density     = 1.19 g/cm3
+
+# PEEK (Polyether ether ketone, C19H12O3, rho = 1.32 g/cm3 — modern MR-safe applicators)
+sv:Ma/PEEK_Applicator/Components = 3 "Hydrogen" "Carbon" "Oxygen"
+uv:Ma/PEEK_Applicator/Fractions  = 3 0.041955 0.791554 0.166491
+d:Ma/PEEK_Applicator/Density     = 1.32 g/cm3
+
+# PPSU (Polyphenylsulfone, C24H16O4S, rho = 1.29 g/cm3 — Varian/Elekta CT/MR Tandem & Ring, WG-DCAB Report 372)
+sv:Ma/PPSU_Applicator/Components = 4 "Hydrogen" "Carbon" "Oxygen" "Sulfur"
+uv:Ma/PPSU_Applicator/Fractions  = 4 0.040270 0.719840 0.159820 0.080070
+d:Ma/PPSU_Applicator/Density     = 1.29 g/cm3
+
+# Titanium Ti-6Al-4V (rho = 4.43 g/cm3 — Fletcher-style MR-conditional tandem)
+sv:Ma/Ti6Al4V/Components = 3 "Titanium" "Aluminum" "Vanadium"
+uv:Ma/Ti6Al4V/Fractions  = 3 0.90 0.06 0.04
+d:Ma/Ti6Al4V/Density     = 4.43 g/cm3
+
+# --- TG-186 / ICRU-44 Reference Human Tissues ---
+# Mean Female Soft Tissue (TG-186 Table III, rho = 1.02 g/cm3)
+sv:Ma/TG186_SoftTissue/Components = 9 "Hydrogen" "Carbon" "Nitrogen" "Oxygen" "Sodium" "Phosphorus" "Sulfur" "Chlorine" "Potassium"
+uv:Ma/TG186_SoftTissue/Fractions  = 9 0.106 0.315 0.024 0.547 0.001 0.002 0.002 0.001 0.002
+d:Ma/TG186_SoftTissue/Density     = 1.02 g/cm3
+
+# Adipose Tissue (ICRU-44 / TG-186, rho = 0.95 g/cm3)
+sv:Ma/TG186_Adipose/Components = 7 "Hydrogen" "Carbon" "Nitrogen" "Oxygen" "Sodium" "Sulfur" "Chlorine"
+uv:Ma/TG186_Adipose/Fractions  = 7 0.114 0.598 0.007 0.278 0.001 0.001 0.001
+d:Ma/TG186_Adipose/Density     = 0.95 g/cm3
+
+# Skeletal Muscle (ICRU-44 / TG-186, rho = 1.05 g/cm3)
+sv:Ma/TG186_Muscle/Components = 9 "Hydrogen" "Carbon" "Nitrogen" "Oxygen" "Sodium" "Phosphorus" "Sulfur" "Chlorine" "Potassium"
+uv:Ma/TG186_Muscle/Fractions  = 9 0.102 0.143 0.034 0.710 0.001 0.002 0.003 0.001 0.004
+d:Ma/TG186_Muscle/Density     = 1.05 g/cm3
+
+# Cortical Bone (ICRU-44 / TG-186, rho = 1.92 g/cm3)
+sv:Ma/TG186_CorticalBone/Components = 9 "Hydrogen" "Carbon" "Nitrogen" "Oxygen" "Sodium" "Magnesium" "Phosphorus" "Sulfur" "Calcium"
+uv:Ma/TG186_CorticalBone/Fractions  = 9 0.034 0.155 0.042 0.435 0.001 0.002 0.103 0.003 0.225
+d:Ma/TG186_CorticalBone/Density     = 1.92 g/cm3
+
+# Inflated Lung (ICRU-44 Table A.1, rho = 0.26 g/cm3 — fixes Geant4 G4_LUNG_ICRP 1.04 g/cm3 deflated density!)
+sv:Ma/TG186_InflatedLung/Components = 9 "Hydrogen" "Carbon" "Nitrogen" "Oxygen" "Sodium" "Phosphorus" "Sulfur" "Chlorine" "Potassium"
+uv:Ma/TG186_InflatedLung/Fractions  = 9 0.103 0.105 0.031 0.749 0.002 0.002 0.003 0.003 0.002
+d:Ma/TG186_InflatedLung/Density     = 0.26 g/cm3
+
+# Medium Skeletal Bone / Spongiosa Composite (ICRU-46, rho = 1.40 g/cm3 — zero-fluorine human bone substitute)
+sv:Ma/TG186_SkeletalBone/Components = 8 "Hydrogen" "Carbon" "Nitrogen" "Oxygen" "Magnesium" "Phosphorus" "Sulfur" "Calcium"
+uv:Ma/TG186_SkeletalBone/Fractions  = 8 0.070 0.227 0.039 0.486 0.001 0.052 0.002 0.123
+d:Ma/TG186_SkeletalBone/Density     = 1.40 g/cm3
+
+# Rectal Gas / Air Cavity (rho = 1.20 mg/cm3)
+sv:Ma/TG186_RectalAir/Components = 4 "Carbon" "Nitrogen" "Oxygen" "Argon"
+uv:Ma/TG186_RectalAir/Fractions  = 4 0.000124 0.755268 0.231781 0.012827
+d:Ma/TG186_RectalAir/Density     = 1.20 mg/cm3
+
+# --- AAPM WG-DCAB Permanent Implant Prostate LDR Reference Tissues (ICRU-46 / Woodard & White 1986 / ICRP-23) ---
+# Reference: Akbari et al., Med. Phys. 53(2):e70309 (2026), DOI:10.1002/mp.70309 & Zenodo 10.5281/zenodo.15282647
+# Mean Male Soft Tissue (ICRU-46 composition at WG-DCAB benchmark density rho = 1.00 g/cm3; standard ICRU-46 is 1.03 g/cm3 — External / Bulb / Seminal Vesicles)
+sv:Ma/TG186_MaleSoftTissue_ICRU46/Components = 9 "Hydrogen" "Carbon" "Nitrogen" "Oxygen" "Sodium" "Phosphorus" "Sulfur" "Chlorine" "Potassium"
+uv:Ma/TG186_MaleSoftTissue_ICRU46/Fractions  = 9 0.105 0.256 0.027 0.602 0.001 0.002 0.003 0.002 0.002
+d:Ma/TG186_MaleSoftTissue_ICRU46/Density     = 1.00 g/cm3
+
+# Prostate & Urethra Tissue (Woodard & White 1986 / ICRU-46, rho = 1.04 g/cm3)
+sv:Ma/TG186_Prostate_WW86/Components = 8 "Hydrogen" "Carbon" "Nitrogen" "Oxygen" "Sodium" "Phosphorus" "Sulfur" "Potassium"
+uv:Ma/TG186_Prostate_WW86/Fractions  = 8 0.105 0.089 0.025 0.774 0.002 0.001 0.002 0.002
+d:Ma/TG186_Prostate_WW86/Density     = 1.04 g/cm3
+
+# Empty Urinary Bladder Wall (ICRU-46, rho = 1.04 g/cm3)
+sv:Ma/TG186_Bladder_ICRU46/Components = 9 "Hydrogen" "Carbon" "Nitrogen" "Oxygen" "Sodium" "Phosphorus" "Sulfur" "Chlorine" "Potassium"
+uv:Ma/TG186_Bladder_ICRU46/Fractions  = 9 0.105 0.096 0.026 0.761 0.002 0.002 0.002 0.003 0.003
+d:Ma/TG186_Bladder_ICRU46/Density     = 1.04 g/cm3
+
+# Rectum Wall + Content Mixture (ICRP-23 / WG-DCAB Prostate LDR, rho = 0.75 g/cm3; renormalized to sum 1.000000)
+sv:Ma/TG186_Rectum_ICRP23/Components = 8 "Hydrogen" "Carbon" "Nitrogen" "Oxygen" "Sodium" "Phosphorus" "Chlorine" "Potassium"
+uv:Ma/TG186_Rectum_ICRP23/Fractions  = 8 0.063057 0.121109 0.022020 0.790711 0.000100 0.001001 0.001001 0.001001
+d:Ma/TG186_Rectum_ICRP23/Density     = 0.75 g/cm3
+
+# Intraprostatic Calcification (ICRU-46, rho = 3.06 g/cm3 — high-Z Ca 38.2% / P 18.7% hydroxyapatite-like mineral)
+sv:Ma/TG186_Calcification_ICRU46/Components = 6 "Hydrogen" "Carbon" "Nitrogen" "Oxygen" "Phosphorus" "Calcium"
+uv:Ma/TG186_Calcification_ICRU46/Fractions  = 6 0.003 0.016 0.005 0.407 0.187 0.382
+d:Ma/TG186_Calcification_ICRU46/Density     = 3.06 g/cm3

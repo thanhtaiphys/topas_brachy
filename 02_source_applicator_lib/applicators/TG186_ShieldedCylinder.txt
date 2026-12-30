@@ -1,0 +1,85 @@
+# ==============================================================================
+# SPDX-License-Identifier: MIT
+# NON-CLINICAL RESEARCH & EDUCATIONAL GEOMETRY ONLY (ZERO-PHI)
+#
+# topas_brachy — WG-MBDCA / AAPM TG-186 Generic Shielded Vaginal Cylinder
+# References:
+#   - Ballester et al., Med. Phys. 42(6), 3048-3062 (2015), DOI:10.1118/1.4921020
+#   - Berumen et al., Brachytherapy 20(4), 911-921 (2021), DOI:10.1016/j.brachy.2020.12.007
+#   - Carlsson Tedgren and Alm Carlsson, Phys. Med. Biol. 58(8), 2561-2579 (2013), DOI:10.1088/0031-9155/58/8/2561
+# Notes:
+#   - Fixes upstream OpenTOPAS typo (s:Ge/AirCylinderDrawingStyle -> s:Ge/AirCylinder/DrawingStyle)
+#   - Wraps entire applicator in Group Ge/ApplicatorGroup for 6-DOF DICOM placement
+#   - Canonical WG-MBDCA orientation (matching Ballester 2015 & egs_brachy TG186_applicator.geom):
+#       * Densimet D176 (rho=17.6 g/cm3) 180-deg shield covers x > 0 (phi in [270, 450] deg)
+#       * Air cavity half-cylinder covers x < 0 (phi in [90, 270] deg)
+#   - Central air channel uses RMax = 0.505 mm (5 um radial clearance per egs_brachy TG-186
+#     benchmark convention, preventing Geant4 tangent-cylinder overlap with 1.00 mm OD sources)
+#   - Trademark notice: "Densimet" is a trademark of Plansee SE; referenced strictly for
+#     academic alloy composition identification without vendor endorsement.
+# ==============================================================================
+
+s:Ge/ApplicatorGroup/Type   = "Group"
+s:Ge/ApplicatorGroup/Parent = "World"
+
+# Outer PMMA cylindrical body: R = 18.0 mm, z in [-61.0, +61.0] mm
+s:Ge/PMMAcylinder/Type         = "TsCylinder"
+s:Ge/PMMAcylinder/Material     = "PMMA_TG186"
+s:Ge/PMMAcylinder/Parent       = "ApplicatorGroup"
+d:Ge/PMMAcylinder/RMin         = 0. mm
+d:Ge/PMMAcylinder/RMax         = 18.0 mm
+d:Ge/PMMAcylinder/HL           = 61.0 mm
+d:Ge/PMMAcylinder/SPhi         = 0. deg
+d:Ge/PMMAcylinder/DPhi         = 360. deg
+
+# Distal hemispherical PMMA dome: z in [+61.0, +79.0] mm
+s:Ge/PMMAcap/Type         = "TsSphere"
+s:Ge/PMMAcap/Material     = "PMMA_TG186"
+s:Ge/PMMAcap/Parent       = "ApplicatorGroup"
+d:Ge/PMMAcap/RMin         = 0. mm
+d:Ge/PMMAcap/RMax         = 18.0 mm
+d:Ge/PMMAcap/SPhi         = 0. deg
+d:Ge/PMMAcap/DPhi         = 360. deg
+d:Ge/PMMAcap/STheta       = 0. deg
+d:Ge/PMMAcap/DTheta       = 90. deg
+d:Ge/PMMAcap/TransZ       = 61.0 mm
+
+# 180-deg Densimet D176 Tungsten-Alloy Shield (canonical WG-MBDCA x > 0 side, phi in [270, 450] deg)
+s:Ge/DensimetShield/Type         = "TsCylinder"
+s:Ge/DensimetShield/Material     = "DensimetD176"
+s:Ge/DensimetShield/Parent       = "PMMAcylinder"
+d:Ge/DensimetShield/RMin         = 1.6 mm
+d:Ge/DensimetShield/RMax         = 12.0 mm
+d:Ge/DensimetShield/HL           = 61.0 mm
+d:Ge/DensimetShield/SPhi         = 270. deg
+d:Ge/DensimetShield/DPhi         = 180. deg
+
+# 180-deg Air Cavity opposite shield (canonical WG-MBDCA x < 0 side, phi in [90, 270] deg)
+s:Ge/HalfCylinderAir/Type         = "TsCylinder"
+s:Ge/HalfCylinderAir/Material     = "AirTG43"
+s:Ge/HalfCylinderAir/Parent       = "PMMAcylinder"
+d:Ge/HalfCylinderAir/RMin         = 1.6 mm
+d:Ge/HalfCylinderAir/RMax         = 12.0 mm
+d:Ge/HalfCylinderAir/HL           = 61.0 mm
+d:Ge/HalfCylinderAir/SPhi         = 90. deg
+d:Ge/HalfCylinderAir/DPhi         = 180. deg
+
+# Central Stainless Steel 316L catheter probe wall (R in [0.505, 1.600] mm)
+s:Ge/StainlessProbe/Type         = "TsCylinder"
+s:Ge/StainlessProbe/Material     = "SS316L_800"
+s:Ge/StainlessProbe/Parent       = "PMMAcylinder"
+d:Ge/StainlessProbe/RMin         = 0.505 mm
+d:Ge/StainlessProbe/RMax         = 1.600 mm
+d:Ge/StainlessProbe/HL           = 61.0 mm
+d:Ge/StainlessProbe/SPhi         = 0. deg
+d:Ge/StainlessProbe/DPhi         = 360. deg
+
+# Central Air source channel (R in [0.0, 0.505] mm) — 5 um clearance over 1.00 mm OD sources
+s:Ge/AirChannel/Type             = "TsCylinder"
+s:Ge/AirChannel/Material         = "AirTG43"
+s:Ge/AirChannel/Parent           = "PMMAcylinder"
+d:Ge/AirChannel/RMin             = 0.0 mm
+d:Ge/AirChannel/RMax             = 0.505 mm
+d:Ge/AirChannel/HL               = 61.0 mm
+d:Ge/AirChannel/SPhi             = 0. deg
+d:Ge/AirChannel/DPhi             = 360. deg

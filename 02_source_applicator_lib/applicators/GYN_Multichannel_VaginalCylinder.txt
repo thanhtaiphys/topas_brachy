@@ -1,0 +1,115 @@
+# ==============================================================================
+# SPDX-License-Identifier: MIT
+# NON-CLINICAL RESEARCH & EDUCATIONAL GEOMETRY ONLY (ZERO-PHI)
+#
+# topas_brachy — Public Parametric 7-Channel Shielded Vaginal Cylinder (GYN HDR)
+# Original non-proprietary open parametric geometry inspired by published GYN
+# multichannel vaginal cylinder literature:
+#   - Beaulieu et al., AAPM TG-186, Med. Phys. 39(10), 6208-6236 (2012), DOI:10.1118/1.4747264
+#   - GEC-ESTRO / ICRU Report 89 (2013), J. ICRU 13(1-2)
+#   - Tanderup et al., Int. J. Radiat. Oncol. Biol. Phys. 88(3), 537-539 (2014), DOI:10.1016/j.ijrobp.2013.11.011
+#
+# Strict DICOM LPS Coordinate Convention (+X = Left, +Y = Posterior/Rectum, -Y = Anterior/Bladder, +Z = Superior):
+#   - Outer diameter: 30.0 mm (R = 15.0 mm) PEEK biocompatible body + hemispherical dome
+#   - 1 central channel (r = 0 mm, ID = 1.5 mm) + 6 peripheral channels at r = 10.5 mm
+#     spaced every 60 deg (ID = 1.5 mm) for asymmetric vaginal cuff / rectal sparing
+#   - Posterior (+Y, Rectum) 120-deg Densimet D176 rectal shield core (R in [2.5, 7.5] mm,
+#     phi in [30, 150] deg -> centered on +Y posterior rectum in DICOM LPS!)
+#   - Zero proprietary vendor blueprints; 100% open research & educational geometry.
+#   - Trademark notice: "Densimet" is a trademark of Plansee SE; no vendor endorsement implied.
+# ==============================================================================
+
+s:Ge/ApplicatorGroup/Type   = "Group"
+s:Ge/ApplicatorGroup/Parent = "World"
+
+# Outer PEEK cylindrical body: R = 15.0 mm, z in [-55.0, +45.0] mm (L = 100 mm, TransZ = -5 mm)
+s:Ge/MCVC_Body/Type         = "TsCylinder"
+s:Ge/MCVC_Body/Material     = "PEEK_Applicator"
+s:Ge/MCVC_Body/Parent       = "ApplicatorGroup"
+d:Ge/MCVC_Body/RMin         = 0. mm
+d:Ge/MCVC_Body/RMax         = 15.0 mm
+d:Ge/MCVC_Body/HL           = 50.0 mm
+d:Ge/MCVC_Body/SPhi         = 0. deg
+d:Ge/MCVC_Body/DPhi         = 360. deg
+d:Ge/MCVC_Body/TransZ       = -5.0 mm
+
+# Distal hemispherical dome: z in [+45.0, +60.0] mm
+s:Ge/MCVC_Dome/Type         = "TsSphere"
+s:Ge/MCVC_Dome/Material     = "PEEK_Applicator"
+s:Ge/MCVC_Dome/Parent       = "ApplicatorGroup"
+d:Ge/MCVC_Dome/RMin         = 0. mm
+d:Ge/MCVC_Dome/RMax         = 15.0 mm
+d:Ge/MCVC_Dome/SPhi         = 0. deg
+d:Ge/MCVC_Dome/DPhi         = 360. deg
+d:Ge/MCVC_Dome/STheta       = 0. deg
+d:Ge/MCVC_Dome/DTheta       = 90. deg
+d:Ge/MCVC_Dome/TransZ       = 45.0 mm
+
+# Posterior 120-deg Tungsten-alloy rectal shield (DICOM LPS: +Y = Posterior -> phi in [30, 150] deg)
+s:Ge/MCVC_RectalShield/Type     = "TsCylinder"
+s:Ge/MCVC_RectalShield/Material = "DensimetD176"
+s:Ge/MCVC_RectalShield/Parent   = "MCVC_Body"
+d:Ge/MCVC_RectalShield/RMin     = 2.5 mm
+d:Ge/MCVC_RectalShield/RMax     = 7.5 mm
+d:Ge/MCVC_RectalShield/HL       = 46.0 mm
+d:Ge/MCVC_RectalShield/SPhi     = 30. deg
+d:Ge/MCVC_RectalShield/DPhi     = 120. deg
+
+# Channel 0: Central lumen (R = 0.75 mm, world z in [-53.0, +43.0] mm)
+s:Ge/MCVC_Ch0/Type     = "TsCylinder"
+s:Ge/MCVC_Ch0/Material = "AirTG43"
+s:Ge/MCVC_Ch0/Parent   = "MCVC_Body"
+d:Ge/MCVC_Ch0/RMin     = 0. mm
+d:Ge/MCVC_Ch0/RMax     = 0.75 mm
+d:Ge/MCVC_Ch0/HL       = 48.0 mm
+d:Ge/MCVC_Ch0/SPhi     = 0. deg
+d:Ge/MCVC_Ch0/DPhi     = 360. deg
+
+# Channels 1..6: Peripheral lumens at r = 10.5 mm (angles 0, 60, 120, 180, 240, 300 deg)
+s:Ge/MCVC_Ch1/Type     = "TsCylinder"
+s:Ge/MCVC_Ch1/Material = "AirTG43"
+s:Ge/MCVC_Ch1/Parent   = "MCVC_Body"
+d:Ge/MCVC_Ch1/RMax     = 0.75 mm
+d:Ge/MCVC_Ch1/HL       = 48.0 mm
+d:Ge/MCVC_Ch1/TransX   = 10.500 mm
+d:Ge/MCVC_Ch1/TransY   = 0.000 mm
+
+s:Ge/MCVC_Ch2/Type     = "TsCylinder"
+s:Ge/MCVC_Ch2/Material = "AirTG43"
+s:Ge/MCVC_Ch2/Parent   = "MCVC_Body"
+d:Ge/MCVC_Ch2/RMax     = 0.75 mm
+d:Ge/MCVC_Ch2/HL       = 48.0 mm
+d:Ge/MCVC_Ch2/TransX   = 5.250 mm
+d:Ge/MCVC_Ch2/TransY   = 9.093 mm
+
+s:Ge/MCVC_Ch3/Type     = "TsCylinder"
+s:Ge/MCVC_Ch3/Material = "AirTG43"
+s:Ge/MCVC_Ch3/Parent   = "MCVC_Body"
+d:Ge/MCVC_Ch3/RMax     = 0.75 mm
+d:Ge/MCVC_Ch3/HL       = 48.0 mm
+d:Ge/MCVC_Ch3/TransX   = -5.250 mm
+d:Ge/MCVC_Ch3/TransY   = 9.093 mm
+
+s:Ge/MCVC_Ch4/Type     = "TsCylinder"
+s:Ge/MCVC_Ch4/Material = "AirTG43"
+s:Ge/MCVC_Ch4/Parent   = "MCVC_Body"
+d:Ge/MCVC_Ch4/RMax     = 0.75 mm
+d:Ge/MCVC_Ch4/HL       = 48.0 mm
+d:Ge/MCVC_Ch4/TransX   = -10.500 mm
+d:Ge/MCVC_Ch4/TransY   = 0.000 mm
+
+s:Ge/MCVC_Ch5/Type     = "TsCylinder"
+s:Ge/MCVC_Ch5/Material = "AirTG43"
+s:Ge/MCVC_Ch5/Parent   = "MCVC_Body"
+d:Ge/MCVC_Ch5/RMax     = 0.75 mm
+d:Ge/MCVC_Ch5/HL       = 48.0 mm
+d:Ge/MCVC_Ch5/TransX   = -5.250 mm
+d:Ge/MCVC_Ch5/TransY   = -9.093 mm
+
+s:Ge/MCVC_Ch6/Type     = "TsCylinder"
+s:Ge/MCVC_Ch6/Material = "AirTG43"
+s:Ge/MCVC_Ch6/Parent   = "MCVC_Body"
+d:Ge/MCVC_Ch6/RMax     = 0.75 mm
+d:Ge/MCVC_Ch6/HL       = 48.0 mm
+d:Ge/MCVC_Ch6/TransX   = 5.250 mm
+d:Ge/MCVC_Ch6/TransY   = -9.093 mm

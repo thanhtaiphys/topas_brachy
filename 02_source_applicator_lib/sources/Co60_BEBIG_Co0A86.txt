@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: MIT
+# NON-CLINICAL RESEARCH & EDUCATIONAL GEOMETRY/DATA ONLY (ZERO-PHI)
+# ==============================================================================
+# topas_brachy — Eckert & Ziegler BEBIG Co-60 HDR Source (Model Co0.A86)
+# References:
+#   - Granero, Perez-Calatayud, Ballester, Med. Phys. 34(9), 3485-3488 (2007), DOI:10.1118/1.2759602
+#   - Perez-Calatayud et al., Med. Phys. 39(5), 2904-2929 (2012) [AAPM/ESTRO HEBD Report 229], DOI:10.1118/1.3703892
+#   - Safigholi et al., Med. Phys. 50(3), 1928-1941 (2023) [CLRP TG-43v2], DOI:10.1002/mp.16176
+# Geometry Origin: Geometric center of active Co-60 core (L = 3.5 mm, D = 0.5 mm), +Z = distal tip
+# Note: Zero-overlap Geant4 hierarchy matching published dimensions (outer D = 1.0 mm, tip at +2.51 mm)
+# ==============================================================================
+
+s:Ge/SourceCapsule/Type   = "Group"
+s:Ge/SourceCapsule/Parent = "World"
+
+# Outer stainless steel capsule cylinder: z_world in [-2.49, +2.01] mm (HL = 2.25 mm, TransZ = -0.24 mm)
+s:Ge/Co0A86_Capsule/Type         = "TsCylinder"
+s:Ge/Co0A86_Capsule/Material     = "SS316L_CLRP"
+s:Ge/Co0A86_Capsule/Parent       = "SourceCapsule"
+d:Ge/Co0A86_Capsule/RMin         = 0. mm
+d:Ge/Co0A86_Capsule/RMax         = 0.50 mm
+d:Ge/Co0A86_Capsule/HL           = 2.25 mm
+d:Ge/Co0A86_Capsule/SPhi         = 0. deg
+d:Ge/Co0A86_Capsule/DPhi         = 360. deg
+d:Ge/Co0A86_Capsule/TransZ       = -0.24 mm
+
+# Distal conical air recess inside capsule: z_world in [+1.78, +1.96] mm -> z_loc = +2.11 mm
+s:Ge/Co0A86_AirCone/Type         = "G4Cons"
+s:Ge/Co0A86_AirCone/Material     = "AirTG43"
+s:Ge/Co0A86_AirCone/Parent       = "Co0A86_Capsule"
+d:Ge/Co0A86_AirCone/RMin1        = 0. mm
+d:Ge/Co0A86_AirCone/RMax1        = 0.35 mm
+d:Ge/Co0A86_AirCone/RMin2        = 0. mm
+d:Ge/Co0A86_AirCone/RMax2        = 0.0 mm
+d:Ge/Co0A86_AirCone/HL           = 0.09 mm
+d:Ge/Co0A86_AirCone/SPhi         = 0. deg
+d:Ge/Co0A86_AirCone/DPhi         = 360. deg
+d:Ge/Co0A86_AirCone/TransZ       = 2.11 mm
+
+# Distal cylindrical air gap: z_world in [+1.75, +1.78] mm -> z_loc = +2.005 mm
+s:Ge/Co0A86_AirGapTop/Type       = "TsCylinder"
+s:Ge/Co0A86_AirGapTop/Material   = "AirTG43"
+s:Ge/Co0A86_AirGapTop/Parent     = "Co0A86_Capsule"
+d:Ge/Co0A86_AirGapTop/RMin       = 0. mm
+d:Ge/Co0A86_AirGapTop/RMax       = 0.35 mm
+d:Ge/Co0A86_AirGapTop/HL         = 0.015 mm
+d:Ge/Co0A86_AirGapTop/SPhi       = 0. deg
+d:Ge/Co0A86_AirGapTop/DPhi       = 360. deg
+d:Ge/Co0A86_AirGapTop/TransZ     = 2.005 mm
+
+# Radial air cavity surrounding active core: z_world in [-1.75, +1.75] mm -> z_loc = +0.24 mm
+s:Ge/Co0A86_AirCavity/Type       = "TsCylinder"
+s:Ge/Co0A86_AirCavity/Material   = "AirTG43"
+s:Ge/Co0A86_AirCavity/Parent     = "Co0A86_Capsule"
+d:Ge/Co0A86_AirCavity/RMin       = 0. mm
+d:Ge/Co0A86_AirCavity/RMax       = 0.35 mm
+d:Ge/Co0A86_AirCavity/HL         = 1.75 mm
+d:Ge/Co0A86_AirCavity/SPhi       = 0. deg
+d:Ge/Co0A86_AirCavity/DPhi       = 360. deg
+d:Ge/Co0A86_AirCavity/TransZ     = 0.24 mm
+
+# Active metallic Co-60 core: z_world in [-1.75, +1.75] mm (centered at z_world = 0)
+s:Ge/ActiveCore/Type             = "TsCylinder"
+s:Ge/ActiveCore/Material         = "G4_Co"
+s:Ge/ActiveCore/Parent           = "Co0A86_AirCavity"
+d:Ge/ActiveCore/RMin             = 0. mm
+d:Ge/ActiveCore/RMax             = 0.25 mm
+d:Ge/ActiveCore/HL               = 1.75 mm
+d:Ge/ActiveCore/SPhi             = 0. deg
+d:Ge/ActiveCore/DPhi             = 360. deg
+d:Ge/ActiveCore/TransZ           = 0. mm
+
+# Distal hemispherical steel tip: z_world in [+2.01, +2.51] mm
+s:Ge/Co0A86_Tip/Type             = "TsSphere"
+s:Ge/Co0A86_Tip/Material         = "SS316L_CLRP"
+s:Ge/Co0A86_Tip/Parent           = "SourceCapsule"
+d:Ge/Co0A86_Tip/RMin             = 0. mm
+d:Ge/Co0A86_Tip/RMax             = 0.50 mm
+d:Ge/Co0A86_Tip/SPhi             = 0. deg
+d:Ge/Co0A86_Tip/DPhi             = 360. deg
+d:Ge/Co0A86_Tip/STheta           = 0. deg
+d:Ge/Co0A86_Tip/DTheta           = 90. deg
+d:Ge/Co0A86_Tip/TransZ           = 2.01 mm
+
+# Proximal stainless steel drive cable (5.0 mm standard length): z_world in [-7.49, -2.49] mm
+s:Ge/Co0A86_Cable/Type           = "TsCylinder"
+s:Ge/Co0A86_Cable/Material       = "SS316L_780"
+s:Ge/Co0A86_Cable/Parent         = "SourceCapsule"
+d:Ge/Co0A86_Cable/RMin           = 0. mm
+d:Ge/Co0A86_Cable/RMax           = 0.50 mm
+d:Ge/Co0A86_Cable/HL             = 2.50 mm
+d:Ge/Co0A86_Cable/SPhi           = 0. deg
+d:Ge/Co0A86_Cable/DPhi           = 360. deg
+d:Ge/Co0A86_Cable/TransZ         = -4.99 mm
+
+# Volumetric photon source (NNDC Co-60 primary gamma lines: 1173.228 keV & 1332.492 keV)
+s:So/Source/Type                      = "Volumetric"
+s:So/Source/Component                 = "ActiveCore"
+s:So/Source/ActiveMaterial            = "G4_Co"
+s:So/Source/BeamParticle              = "gamma"
+i:So/Source/NumberOfHistoriesInRun    = 10000
+i:So/Source/MaxNumberOfPointsToSample = 1000000000
+s:So/Source/BeamEnergySpectrumType    = "Discrete"
+dv:So/Source/BeamEnergySpectrumValues = 2 1173.228 1332.492 keV
+uv:So/Source/BeamEnergySpectrumWeights = 2 0.499668 0.500332
