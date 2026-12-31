@@ -13,6 +13,40 @@
 
 ---
 
+## Live 4D GUI Workflow Step-by-Step Video Tutorial
+
+Watch the complete **5 min 02 sec narrated step-by-step live walkthrough** recorded directly from the running `topas_brachy v2.0.0` PySide6 + VTK 3D/4D workstation (Zero-PHI `Demo: HDR` and 27-seed `Demo: LDR` with verified OpenTOPAS MBDCA outputs):
+
+[![Live 4D GUI Workflow Preview — Click to Watch/Download Full 1080p Narrated Tutorial](docs/media/topas_brachy_4D_workflow_preview.gif)](https://github.com/thanhtaiphys/topas_brachy/releases/download/v2.0.0/topas_brachy_v2_0_4D_GUI_workflow_tutorial_1080p.mp4)
+
+- **Full HD 1080p MP4 (30 fps, English Narration + Captions, 46.5 MB):** [Download / Watch 1080p Master (GitHub Release `v2.0.0`)](https://github.com/thanhtaiphys/topas_brachy/releases/download/v2.0.0/topas_brachy_v2_0_4D_GUI_workflow_tutorial_1080p.mp4)
+- **Compact 720p MP4 (Bundled in Repo, 23.4 MB):** [`docs/media/topas_brachy_v2_0_4D_GUI_workflow_tutorial_720p.mp4`](docs/media/topas_brachy_v2_0_4D_GUI_workflow_tutorial_720p.mp4)
+- **English Subtitles / Chapters (`.srt`):** [`docs/media/topas_brachy_v2_0_4D_GUI_workflow_tutorial.srt`](docs/media/topas_brachy_v2_0_4D_GUI_workflow_tutorial.srt) · **1080p Poster:** [`docs/media/topas_brachy_4D_tutorial_poster.png`](docs/media/topas_brachy_4D_tutorial_poster.png)
+
+<details>
+<summary><strong>Video Chapter Index (14 Steps, 00:00 – 05:02)</strong></summary>
+
+| Timestamp | Workflow Stage | Step Demonstrated Live |
+|---|---|---|
+| `00:00` | Intro | `topas_brachy v2.0.0` overview, MIT license & Zero-PHI research notice |
+| `00:15` | Step 1 / 7 | Launch & 7-zone workspace tour (`Demo: HDR` auto-loaded) |
+| `00:36` | Step 2 / 7 | Tab 1 (`1. CT/MAR`): 4 Window/Level presets & live Adaptive 3D Brachy-MAR (176 streak voxels repaired) |
+| `00:57` | Step 3 / 7 | Tab 2 (`2. Plan`): `Ir192_TG186` (`40,700 U`), CPE Advisor & 2-way Dwell–MPR–3D crosshair sync |
+| `01:16` | Step 3 · Live 4D | Live 4D HDR playback (`Play 4D` + `[+]` Maximize 3D: `TRANSIT_IN`, 7 `DWELL`s, 6 `TRANSIT_STEP`s & `TRANSIT_OUT`; position-only on static dose) |
+| `01:38` | Step 4 / 7 | Tab 3 (`3. Engine`): Dual-TLE (`Dm,m` + `Dw,m`), Voxelized CT, Advanced Settings (`g4em-penelope`, checkpoint) & auto-compiled 7-dwell static reference PCF |
+| `02:00` | Step 4 · Telemetry | Authentic WSL2 MC stages (`S_K Calibration` → `Running OpenTOPAS` → `Completed` in `15.3 s` MC, `omitted_hits=0`), green `MBDCA CURRENT` & amber `STALE` guard |
+| `02:24` | Step 5 / 7 | Tab 4 (`4. Bio`): GEC-ESTRO composite EBRT + HDR EQD2 (`Rectum D2cc` `10.06 -> 0.79 Gy`, `-92.1%`; `HR-CTV EQD2 = 81.37 Gy`) |
+| `02:52` | Step 5 · 1D Profile | Off-axis (`X = +20 mm`) unsmoothed Ant–Post `Y` dose profile showing `~92–93%` local attenuation behind the 180° tungsten shield |
+| `03:13` | Step 6 / 7 | Tab 5 (`5. Compare/3D`): `TG-43` → `MBDCA Dm,m` → `Dose Diff %`, expected `17.71%` 3D Gamma vs. TG-43 & Posterior Rectum probe (`9.33` vs. `0.71 Gy`) |
+| `03:45` | Step 6 · 3D Clip | Interactive 3D isodose shells (`50%–200%`) & live `Clip Z (Axial)` plane sweep with smooth 3D orbit |
+| `03:58` | Step 7 · LDR 27-Seed | `Demo: LDR`: 27 oriented `I-125` seeds (`ISA-ON`, Tab 2 `Min Surface Gap = 5.45 mm`), Tab 4 Dale (1985) & `~seed_core`, MBDCA (`16.2 s`, `Target D90` `74.82 -> 66.64 Gy`) & Bladder `100% [TRUNC]` guard |
+| `04:29` | Step 7 · Export | Live WCAG 2.1 AA Light/Dark theme toggle, one-click `Export` (3-file Zero-PHI dossier: `RTDOSE`, `DVH CSV`, `PDF`) & `Export High-Res 3D PNG` on Tab 5 |
+| `04:49` | Get Started | Quick-start install commands (with `.venv` activation), 60-test pytest verification & User Guide links |
+
+</details>
+
+---
+
 ## Overview
 
 `topas_brachy v2.0.0` is an open-source, DICOM-integrated graphical Monte Carlo research workstation (**PySide6/Qt6 + VTK/PyVistaQt 3D**) and scriptable command-line interface (**CLI**) built on a single shared Python computational core for **OpenTOPAS** (`Geant4 11.1.3`). It supports both **high-dose-rate (HDR)** and **permanent multi-seed low-dose-rate (LDR)** model-based brachytherapy dosimetry beyond the AAPM TG-43 formalism (AAPM TG-186).
@@ -29,10 +63,11 @@
 ## Quick Start
 
 ```bash
-# 1. Clone, create virtual environment, and install (GUI + 3D + dev tests)
+# 1. Clone, create & activate virtual environment, and install (GUI + 3D + dev tests)
 git clone https://github.com/thanhtaiphys/topas_brachy.git
 cd topas_brachy
 python -m venv .venv
+# Activate: .\.venv\Scripts\Activate.ps1 (Windows PowerShell) or source .venv/bin/activate (Linux/macOS)
 pip install -e "01_software[all,dev]"
 
 # 2. Run the full 60-test verification suite (zero warnings)
@@ -47,6 +82,7 @@ python -m topas_brachy advise Co60_BEBIG_Co0A86 --min-dist-mm 4.0
 ```
 
 - **Full Step-by-Step Illustrated User Guide (English):** [docs/TOPAS_BRACHY_v2_0_USER_GUIDE_EN.md](docs/TOPAS_BRACHY_v2_0_USER_GUIDE_EN.md) | [PDF Version](docs/TOPAS_BRACHY_v2_0_USER_GUIDE_EN.pdf)
+- **Live 4D GUI Workflow Video Tutorial (Narrated MP4 + Subtitles):** [Watch 1080p MP4 (Release `v2.0.0`)](https://github.com/thanhtaiphys/topas_brachy/releases/download/v2.0.0/topas_brachy_v2_0_4D_GUI_workflow_tutorial_1080p.mp4) | [Compact 720p MP4](docs/media/topas_brachy_v2_0_4D_GUI_workflow_tutorial_720p.mp4) | [English `.srt`](docs/media/topas_brachy_v2_0_4D_GUI_workflow_tutorial.srt)
 - **Installation & Reproducibility Reference:** [INSTALL_AND_RUN.md](INSTALL_AND_RUN.md)
 
 ---
@@ -73,7 +109,7 @@ topas_brachy/
 ├── 01_software/                # Python package (topas-brachy v2.0.0), PySide6 + VTK 3D GUI, CLI & 60 pytest tests
 ├── 02_source_applicator_lib/   # 29 TG-186/ICRU-46 media, 6 HDR + 2 LDR sources, 3 GYN applicators, Muen tables
 ├── 05_open_source_test_cases/  # Reproducible download scripts & manifest for public CC-BY-4.0 benchmarks
-├── docs/                       # Illustrated English User Guide (Markdown + PDF + annotated screenshots)
+├── docs/                       # Illustrated English User Guide (Markdown + PDF + screenshots) & Live 4D GUI Tutorial Video (media/)
 ├── validation_summaries/       # Scrubbed JSON summaries of GUI/3D and Monte Carlo verification campaigns
 ├── .github/workflows/ci.yml    # Automated headless Qt6 pytest CI across Python 3.10–3.13
 ├── CITATION.cff                # Structured academic citation metadata

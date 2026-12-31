@@ -1,0 +1,55 @@
+1
+00:00:00,300 --> 00:00:14,268
+Welcome to topas_brachy v2.0—an open-source, DICOM-integrated 4D graphical Monte Carlo workstation for OpenTOPAS HDR and LDR brachytherapy research. Let's walk step by step from startup to export.
+
+2
+00:00:15,017 --> 00:00:35,657
+Step 1: launch the workstation. It opens in Dark Navy and auto-loads the Zero-PHI Demo: HDR case. The top bar handles DICOM import and demos; the left dock manages ROIs and dwells; the center pairs 2×2 LPS MPR with VTK 3D; the right dock steps through Tabs 1 to 5; and DVH analysis sits below.
+
+3
+00:00:36,350 --> 00:00:56,486
+Step 2: on Tab 1, CT/MAR, check the CT using the four built-in Window/Level presets and confirm the 180-degree tungsten-alloy shielded cylinder. Click Apply Brachy MAR: streak artifacts disappear live across all planes—repairing 176 streak voxels while preserving bone and rectal air.
+
+4
+00:00:57,183 --> 00:01:15,615
+Step 3: open Tab 2, Plan. Verify Ir192_TG186, air-kerma strength 40,700 U, and the CPE Advisor. Clicking any dwell row on the left immediately snaps all three 2D MPR planes and the 3D cyan crosshair to that exact millimeter coordinate.
+
+5
+00:01:16,250 --> 00:01:37,730
+Keep 4D TimeFeature inter-dwell transit enabled at 40 cm/s and click Play 4D. Maximizing the 3D pane shows the gold source capsule sliding in during TRANSIT_IN, stepping across all seven dwells and inter-dwell transits in front of the posterior tungsten shield, and retracting during TRANSIT_OUT—clearly labeled as position-only animation on static cumulative dose.
+
+6
+00:01:38,483 --> 00:01:59,723
+Step 4: open Tab 3, Engine. Select Dual-TLE large-cavity scoring, Voxelized CT, and 200,000 histories matching the 7-dwell static reference PCF—or keep 4D transit checked on Tab 2 to include moving-source steps. Advanced Settings exposes g4em-penelope physics, threads, disk checkpointing, and PCF export below.
+
+7
+00:02:00,383 --> 00:02:23,111
+Click Run OpenTOPAS MBDCA to execute via WSL2 through S_K Calibration and voxelized transport; quantities not emitted by OpenTOPAS stay transparently marked Unavailable. After completion—15.3 seconds MC time, zero omitted hits—the badge turns green: MBDCA CURRENT, and editing any parameter flips it amber STALE immediately.
+
+8
+00:02:23,817 --> 00:02:52,041
+Step 5: open Tab 4, Bio, and inspect the GEC-ESTRO DVH table combining 45 Gy EBRT with four HDR fractions. Comparing dotted TG-43 against solid MBDCA Dm,m shows Rectum D2cc dropping 92.1% from 10.06 to 0.79 Gy, while HR-CTV preserves 81.37 Gy EQD2 at 100% grid coverage.
+
+9
+00:02:52,750 --> 00:03:13,078
+Switch to Dose Profile (1D), place the crosshair off-axis at X = +20 mm, and plot along the Ant–Post Y axis. Anteriorly toward Bladder, MBDCA tracks TG-43 closely; posteriorly behind the tungsten shield, MBDCA drops approximately 92 to 93% locally.
+
+10
+00:03:13,717 --> 00:03:45,061
+Step 6: open Tab 5, Compare/3D. Switch the 2D overlay from TG-43 to MBDCA Dm,m, then to Dose Diff %—exposing the deep blue posterior shield shadow and an expected 17.71% MBDCA-versus-TG-43 Gamma because TG-43 ignores the shield. Probing Posterior Rectum at Y = +28 mm reads 9.33 Gy in TG-43 versus 0.71 Gy in MBDCA Dm,m.
+
+11
+00:03:45,717 --> 00:03:58,005
+Enable the Axial Z Clipping Plane and sweep its position smoothly through the translucent anatomy, tungsten shield, dwell markers, and nested 50% to 200% isodose shells while orbiting in DICOM LPS space.
+
+12
+00:03:58,717 --> 00:04:28,645
+Step 7: click Demo: LDR to load the 27-seed I-125 prostate implant with calcification. Tab 2 reports exact 3D capsule surface clearance—5.45 mm minimum gap, zero collisions—and Tab 4 activates Dale (1985) radiobiology and seed-core exclusion. After ISA-ON MBDCA (16.2 s), Target D90 shifts from 74.82 to 66.64 Gy, and Bladder flags amber [TRUNC].
+
+13
+00:04:29,350 --> 00:04:49,030
+Toggle Light anytime for a WCAG 2.1 AA print-ready light theme, or return to Dark Navy. Click Export to save the 3-file Zero-PHI dossier—DICOM RTDOSE, DVH CSV, and PDF summary—and use Export High-Res 3D PNG on Tab 5 for publication snapshots.
+
+14
+00:04:49,767 --> 00:05:01,191
+topas_brachy v2.0 is available under the MIT License on GitHub with 60 regression tests and a step-by-step user guide. Strictly for non-clinical medical physics research and education.
