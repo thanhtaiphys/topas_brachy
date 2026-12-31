@@ -1,6 +1,6 @@
 # Runs core physics, CLI, DICOM, and headless Qt6 GUI tests (2D fallback path) across Python 3.10-3.13.
 # Hardware OpenGL VTK/PyVistaQt 3D rendering is verified locally via `pip install -e 01_software[all,dev]`.
-name: CI — topas_brachy v2.0 Unit & Headless Qt6 GUI Regression Suite
+name: CI — topas_brachy v2.0.1 Unit & Headless Qt6 GUI Regression Suite
 
 on:
   push:
@@ -39,7 +39,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e "01_software[gui,dev]"
 
-      - name: Run full 60-test pytest suite (warnings as errors)
+      - name: Run full 69-test pytest suite (warnings as errors)
         env:
           QT_QPA_PLATFORM: offscreen
         run: |

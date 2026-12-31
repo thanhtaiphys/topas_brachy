@@ -1,4 +1,4 @@
-# `topas_brachy v2.0.0` — Installation & Quick-Start Guide
+# `topas_brachy v2.0.1` — Installation & Quick-Start Guide
 
 > **Non-Clinical Research & Educational Software Only (MIT License).** Not cleared for clinical treatment planning or clinical decision-making. See [DISCLAIMER.md](DISCLAIMER.md).
 
@@ -38,15 +38,15 @@ python -m topas_brachy generate-pcf path/to/RTPLAN.dcm --out plan.txt --mode dua
 python -m topas_brachy tg43-eval --ct-dir path/to/CT --rtstruct path/to/RS.dcm --rtplan path/to/RP.dcm --out-dir out_eval
 ```
 
-## 4. Automated Test Suite (60 Tests, Zero Warnings)
+## 4. Automated Test Suite (69 Tests, Zero Warnings)
 
 ```bash
 pytest 01_software/tests -v -W error
 ```
 
-## 5. OpenTOPAS / WSL2 Environment Variables (Optional for Live MC Transport)
+## 5. OpenTOPAS / WSL2 or Native Linux/macOS Environment Variables (Optional for Live MC Transport)
 
-- `TOPAS_CMD`: Path to OpenTOPAS executable (default inside WSL2: `$HOME/shellScripts/topas`, fallback `command -v topas`).
+- `TOPAS_CMD`: Path to OpenTOPAS executable (default: `$HOME/shellScripts/topas`, fallback `command -v topas`). On Windows the runner bridges through `wsl --exec bash -lc`; on Linux/macOS it executes native `bash -lc` directly.
 - `TOPAS_BRACHY_WSL_BASE`: Staging directory for OpenTOPAS runs (default: `$HOME/topas_brachy_runs`).
 - `TOPAS_BRACHY_LIB_ROOT`: Optional override path to `02_source_applicator_lib/`.
 - `TOPAS_BRACHY_SK_CACHE`: Optional path to the air-kerma strength (`S_K`) calibration cache JSON.

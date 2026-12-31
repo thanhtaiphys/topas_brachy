@@ -1,4 +1,4 @@
-# Third-Party Notices & Data Provenance (`topas_brachy v2.0.0`)
+# Third-Party Notices & Data Provenance (`topas_brachy v2.0.1`)
 
 `topas_brachy` is distributed under the MIT License (see `LICENSE`). This repository
 incorporates, adapts, or benchmarks against public scientific reference data, geometries,
@@ -47,7 +47,7 @@ and interfaces from the following upstream open-source and public-domain project
     external independent benchmark binary; zero `egs_brachy` source code is bundled here).
 
 ## 4. Public Open-License Benchmark Datasets (Downloaded Reproducibly; Not Redistributed in Git)
-The benchmark datasets referenced in `05_open_source_test_cases/` and evaluated in `v1.3.0`–`v2.0.0`
+The benchmark datasets referenced in `05_open_source_test_cases/` and evaluated in `v1.3.0`–`v2.0.1`
 validation scripts/figures are NOT redistributed inside the Git repository; users download
 them directly from upstream DOIs under their original open licenses:
 - **AAPM WG-DCAB Permanent Implant Prostate LDR Brachytherapy Test Cases TC1–TC6** (Fatemeh

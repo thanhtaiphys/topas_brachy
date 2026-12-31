@@ -112,19 +112,46 @@ def map_hu_to_tg186_material_ids(
 
     if structures:
         mat_to_idx = {tb.topas_material: i for i, tb in enumerate(table)}
-        for st in structures.values():
+
+        def _override_priority(st: StructureMask) -> Tuple[int, str]:
+            """Deterministic priority: body/target/OAR first, high-Z bone/calcification/applicator last."""
+            rt = st.roi_type.upper()
+            nm = st.name.lower()
+            ov = (st.material_override or "").lower()
+            if rt in ("APPLICATOR", "BRACHY_SRC_APP"):
+                return (5, nm)
+            if "calc" in nm or "calc" in ov or "metal" in ov or "densimet" in ov or "tungsten" in ov:
+                return (4, nm)
+            if "bone" in nm or "bone" in ov or "femur" in nm or "pelv" in nm or "skeletal" in ov:
+                return (3, nm)
+            if rt in ("OAR", "ORGAN"):
+                return (2, nm)
+            if rt in ("CTV", "PTV", "GTV", "TARGET"):
+                return (1, nm)
+            return (0, nm)
+
+        for st in sorted(structures.values(), key=_override_priority):
             if st.mask_zyx.shape != hu_f.shape:
                 continue
             if st.roi_type.upper() in ("APPLICATOR", "BRACHY_SRC_APP") and applicator_replace_material:
                 if applicator_replace_material in mat_to_idx:
                     mat_ids[st.mask_zyx] = mat_to_idx[applicator_replace_material]
             elif st.material_override and st.material_override in mat_to_idx:
-                # Keep rectal gas air voxels inside Rectum from being overwritten to soft tissue
-                if st.name.lower() == "rectum":
+                nm_low = st.name.lower()
+                # Preserve rectal/bowel gas pockets explicitly as TG186_RectalAir (never InflatedLung!)
+                if any(tok in nm_low for tok in ("rectum", "bowel", "sigmoid")):
+                    gas = st.mask_zyx & (hu_f <= -500.0)
                     non_gas = st.mask_zyx & (hu_f > -500.0)
+                    if "TG186_RectalAir" in mat_to_idx:
+                        mat_ids[gas] = mat_to_idx["TG186_RectalAir"]
                     mat_ids[non_gas] = mat_to_idx[st.material_override]
                 else:
                     mat_ids[st.mask_zyx] = mat_to_idx[st.material_override]
+            elif any(tok in st.name.lower() for tok in ("rectum", "bowel", "sigmoid")):
+                # Even without an explicit tissue override, remap pelvic gas pockets (-950..-500 HU) from Lung to RectalAir
+                if "TG186_RectalAir" in mat_to_idx:
+                    gas = st.mask_zyx & (hu_f <= -500.0)
+                    mat_ids[gas] = mat_to_idx["TG186_RectalAir"]
 
     return mat_ids, table
 

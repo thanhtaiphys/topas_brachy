@@ -1,4 +1,4 @@
-# topas_brachy v2.0.0 — Reproducible Python Dependency Lock (47-Package Runtime + GUI + 3D + Dev Closure)
+# topas_brachy v2.0.1 — Reproducible Python Dependency Lock (47-Package Runtime + GUI + 3D + Dev Closure)
 # Install topas_brachy locally via: pip install -r requirements_lock.txt && pip install -e ./01_software --no-deps
 attrs==26.1.0
 certifi==2026.11.20

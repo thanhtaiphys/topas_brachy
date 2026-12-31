@@ -246,7 +246,7 @@ def test_multiseed_ldr_interseed_attenuation_pcf_water_and_dicom_ct(src_id: str,
     assert abs(ry_val) == pytest.approx(30.0, abs=1e-3)
     axis_rt = topas_local_to_parent_matrix(rx_val, ry_val, 0.0) @ np.array([0.0, 0.0, 1.0])
     assert np.allclose(axis_rt, np.array([0.5, 0.0, 0.8660254]), atol=1e-4)
-    assert topas_brachy.__version__ == "2.0.0"
+    assert topas_brachy.__version__ == "2.0.1"
 
 
 def test_ldr_dicom_edge_cases_multiseed_channel_manual_days_missing_negative_and_spacer(tmp_path: Path) -> None:

@@ -1257,26 +1257,30 @@
       "statistical_interpretation": "Reduced chi-square (chi2_nu) computed from independent bin-wise variances treats bins as uncorrelated and ignores the shared +/-0.68% correlated S_K normalization uncertainty; furthermore, a chi2_nu near 1 with large bin-wise standard errors (e.g., 4.4%-15.6% in 15M-history Analog) has low statistical power and CANNOT be interpreted as proof of zero systematic bias.",
       "exp1d_v2_cases_summary": {
         "Case1_TG43_Water51cm": {
-          "n_bins": 77,
+          "n_bins": 78,
           "tolerance_pct": 2.0,
-          "mean_diff_pct": 0.678,
-          "rms_diff_pct": 1.153,
+          "mean_diff_pct": 0.681,
+          "rms_diff_pct": 1.15,
           "max_abs_diff_pct": 2.336,
           "mean_combined_sem_pct": 0.952,
           "max_abs_z_score": 2.21,
           "reduced_chi2": 1.562,
-          "status": "PASS"
+          "status": "PASS",
+          "reduced_chi2_gls": 1.513,
+          "p_gls": 0.002324
         },
         "Case2_Water20cm_In_Air51cm": {
-          "n_bins": 77,
+          "n_bins": 78,
           "tolerance_pct": 2.0,
-          "mean_diff_pct": 0.764,
-          "rms_diff_pct": 1.027,
+          "mean_diff_pct": 0.765,
+          "rms_diff_pct": 1.025,
           "max_abs_diff_pct": 2.351,
           "mean_combined_sem_pct": 0.969,
           "max_abs_z_score": 2.38,
           "reduced_chi2": 1.276,
-          "status": "PASS"
+          "status": "PASS",
+          "reduced_chi2_gls": 0.814,
+          "p_gls": 0.881991
         },
         "Case3_SourceDisplaced7cm": {
           "n_bins": 78,
@@ -1302,15 +1306,17 @@
             "status": "PASS"
           },
           "shielded_side_posX": {
-            "n_bins": 32,
+            "n_bins": 33,
             "tolerance_pct": 3.0,
-            "mean_diff_pct": 1.177,
-            "rms_diff_pct": 1.764,
-            "max_abs_diff_pct": 4.25,
+            "mean_diff_pct": 1.167,
+            "rms_diff_pct": 1.742,
+            "max_abs_diff_pct": 4.223,
             "mean_combined_sem_pct": 1.964,
             "max_abs_z_score": 1.86,
             "reduced_chi2": 0.826,
-            "status": "PASS"
+            "status": "PASS",
+            "reduced_chi2_gls": 0.497,
+            "p_gls": 0.993037
           }
         }
       },
@@ -1390,7 +1396,7 @@
     },
     "table5_fom_audit": {
       "experiment": "Exp1F_v1_2_SoftwareSpeedup_Convergence_And_FOM",
-      "epistemic_label": "Pre-G8 High-Precision Verification Benchmark (Criteria v1.2.0 Pre-Registered Extension)",
+      "epistemic_label": "Software Efficiency and Convergence Verification Benchmark (v1.2.0)",
       "hardware": "Windows 11 + WSL2 Ubuntu 22.04.5 LTS, 8 CPU threads",
       "software_performance": {
         "gamma3d_and_tg43_cases": [
@@ -1684,5 +1690,6 @@
       }
     }
   },
-  "status": "PASS"
+  "status": "PASS",
+  "r4_ssot_reference": "validation_summaries/r4_verified_stats_ssot.json"
 }

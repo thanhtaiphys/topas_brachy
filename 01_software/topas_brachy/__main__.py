@@ -194,6 +194,7 @@ def _cmd_generate_pcf(args: argparse.Namespace) -> int:
         "phantom_mode": meta.phantom_mode,
         "interseed_attenuation": meta.interseed_attenuation,
         "effective_physics_list": meta.effective_physics_list,
+        "safeguard_warnings": list(meta.safeguard_warnings),
         "n_steps": meta.n_steps,
         "total_scheduled_histories": meta.total_scheduled_histories,
         "total_time_s": round(meta.total_time_s, 3),

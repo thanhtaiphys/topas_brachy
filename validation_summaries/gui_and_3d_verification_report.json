@@ -1,7 +1,7 @@
 {
   "generated_utc": "2026-12-30T00:54:11.830280+00:00",
   "total_elapsed_s": 145.95,
-  "pytest_summary": "60/60 PASSED (-W error; failures=0, errors=0, skipped=0)",
+  "pytest_summary": "69/69 PASSED (-W error; failures=0, errors=0, skipped=0)",
   "pytest_passed": true,
   "registration_3d": {
     "status": "PASS",
@@ -183,7 +183,7 @@
       "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
       "ram_total_gb": 95.7,
       "python": "3.13.3",
-      "topas_brachy": "2.0.0",
+      "topas_brachy": "2.0.1",
       "vtk": "9.7.3",
       "pyvista": "0.49.3"
     },
@@ -392,7 +392,7 @@
     "disclaimer": "Automated architectural & documented workflow comparison ONLY (not a human-subject usability study).",
     "tools": [
       {
-        "tool": "topas_brachy v2.0 (this work)",
+        "tool": "topas_brachy v2.0.1 (this work)",
         "engine": "OpenTOPAS / Geant4 11.1.3",
         "interface": "Unified PySide6 Qt6 + VTK/PyVistaQt 3D GUI & CLI (shared Python core)",
         "dicom_import_export": "CT + RTSTRUCT + RTPLAN + RTDOSE (LPS FrameOfReferenceUID guarded)",

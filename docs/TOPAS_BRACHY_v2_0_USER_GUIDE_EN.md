@@ -4,7 +4,7 @@
 
 **Author:** **Thanh Tai Duong, PhD** | **Website:** [https://thanhtaiduong.com](https://thanhtaiduong.com) | **Email:** `dttai@ntt.edu.vn` | **GitHub:** [https://github.com/thanhtaiphys/topas_brachy](https://github.com/thanhtaiphys/topas_brachy)
 
-**Software Version:** `topas_brachy v2.0.0` (MIT License) | **Monte Carlo Backend:** OpenTOPAS v4.0 / Geant4 11.1.3 [MT] | **Target Audience:** Medical physics students, trainees, and first-time Monte Carlo researchers
+**Software Version:** `topas_brachy v2.0.1` (MIT License) | **Monte Carlo Backend:** OpenTOPAS v4.0 / Geant4 11.1.3 [MT] | **Target Audience:** Medical physics students, trainees, and first-time Monte Carlo researchers
 
 > **MANDATORY RESEARCH-ONLY & ZERO-PHI SAFETY NOTICE:** topas_brachy v2.0 is open-source computational software designed strictly for medical physics research and education (MIT License). It is NOT cleared by regulatory authorities for clinical treatment planning, patient dose prescription, or clinical decision making. Only anonymized, de-identified, or synthetic DICOM datasets (Zero-PHI) may be loaded into the workstation. All annotated screenshots in this manual were captured live from topas_brachy v2.0 using synthetic Zero-PHI test cases and verified OpenTOPAS simulations.
 
@@ -49,7 +49,7 @@ In **brachytherapy**, small radioactive sources are placed directly inside or ne
 
 Open **Windows PowerShell**, clone the repository (`git clone https://github.com/thanhtaiphys/topas_brachy.git`) or navigate to your local `topas_brachy` folder (replace `C:\path\to\topas_brachy` with your actual local path), and execute the commands below in order:
 
-*Listing 1. Complete zero-to-verified PowerShell setup sequence (expected output: 'topas_brachy 2.0.0' and '60 passed').*
+*Listing 1. Complete zero-to-verified PowerShell setup sequence (expected output: 'topas_brachy 2.0.1' and '69 passed').*
 
 ```powershell
 # Step 1: Enter the release directory
@@ -64,7 +64,7 @@ python -m venv .venv
 # Step 4: Install topas_brachy v2.0 in editable mode
 & ".\.venv\Scripts\python.exe" -m pip install -e 01_software --no-deps
 
-# Step 5: Verify installation and run the 60-test automated Quality Assurance (QA) suite
+# Step 5: Verify installation and run the 69-test automated Quality Assurance (QA) suite
 & ".\.venv\Scripts\python.exe" -m topas_brachy --version
 & ".\.venv\Scripts\python.exe" -m pytest -q -W error "01_software\tests"
 

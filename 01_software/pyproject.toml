@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "topas-brachy"
-version = "2.0.0"
+version = "2.0.1"
 description = "OpenTOPAS DICOM-Integrated Graphical Monte Carlo Workstation (PySide6 + VTK/PyVistaQt 3D) for Model-Based HDR & Permanent LDR Brachytherapy Dosimetry (Non-Clinical Research & Educational Software Only)"
 license = "MIT"
 license-files = ["LICENSE"]

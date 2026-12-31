@@ -106,7 +106,7 @@ def test_pcf_generator_dual_tle_analog_dicom_ct_layered_and_validation() -> None
     # World HL >= 60 cm in BOTH dicom_ct AND water_cube modes!
     from topas_brachy.models import CTVolume
     import topas_brachy
-    assert topas_brachy.__version__ == "2.0.0"
+    assert topas_brachy.__version__ == "2.0.1"
     shifted_ct = CTVolume(ct.hu_zyx, origin_mm=(0.0, 0.0, 350.0), spacing_mm=(5.0, 5.0, 10.0))
     for pmode, drel in (("dicom_ct", "patient_ct_tags"), ("water_cube", None)):
         meta_sh = generate_plan_mbdca_pcf_with_metadata(

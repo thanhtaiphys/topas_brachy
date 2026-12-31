@@ -1,4 +1,4 @@
-# `topas_brachy v2.0.0`
+# `topas_brachy v2.0.1`
 
 ### A DICOM-Integrated Graphical Monte Carlo Workstation for Model-Based HDR and LDR Brachytherapy Dosimetry Using OpenTOPAS
 
@@ -49,10 +49,10 @@ Watch the complete **5 min 02 sec narrated step-by-step live walkthrough** recor
 
 ## Overview
 
-`topas_brachy v2.0.0` is an open-source, DICOM-integrated graphical Monte Carlo research workstation (**PySide6/Qt6 + VTK/PyVistaQt 3D**) and scriptable command-line interface (**CLI**) built on a single shared Python computational core for **OpenTOPAS** (`Geant4 11.1.3`). It supports both **high-dose-rate (HDR)** and **permanent multi-seed low-dose-rate (LDR)** model-based brachytherapy dosimetry beyond the AAPM TG-43 formalism (AAPM TG-186).
+`topas_brachy v2.0.1` is an open-source, DICOM-integrated graphical Monte Carlo research workstation (**PySide6/Qt6 + VTK/PyVistaQt 3D**) and scriptable command-line interface (**CLI**) built on a single shared Python computational core for **OpenTOPAS** (`Geant4 11.1.3`). It supports both **high-dose-rate (HDR)** and **permanent multi-seed low-dose-rate (LDR)** model-based brachytherapy dosimetry beyond the AAPM TG-43 formalism (AAPM TG-186).
 
 ### Key Capabilities
-- **Unified GUI & CLI Architecture (`01_software/`):** Dockable 2 × 2 synchronized DICOM LPS multiplanar reconstruction (MPR) + interactive VTK/PyVistaQt 3D viewport (dark navy/cyan default & WCAG 2.1 AA light theme; graceful 2D fallback when OpenGL/VTK is unavailable), strict `FrameOfReferenceUID` mismatch guards, nearest-neighbor (`order = 0`) NaN-safe truncated-organ DVH coverage (`Cov%`), non-blocking background OpenTOPAS execution with live telemetry, cancel/checkpoint/resume, and automatic stale-result invalidation.
+- **Unified GUI & CLI Architecture (`01_software/`):** Dockable 2 × 2 synchronized DICOM LPS multiplanar reconstruction (MPR) + interactive VTK/PyVistaQt 3D viewport (dark navy/cyan default & high-contrast light UI palette meeting WCAG 2.1 AA for UI text and controls; graceful 2D fallback when OpenGL/VTK is unavailable), strict `FrameOfReferenceUID` mismatch guards, nearest-neighbor (`order = 0`) NaN-safe truncated-organ DVH coverage (`Cov%`), non-blocking background OpenTOPAS execution with live telemetry, cancel/checkpoint/resume, and automatic stale-result invalidation.
 - **Interactive 3D & 4D Visualization:** Verified anatomy surfaces, OpenTOPAS-matched applicator and tungsten shield orientations, permanent LDR seed capsules with exact 0.02 mm 3D surface-clearance checking, decoupled display-only 50%–200% isodose surfaces, clipping planes, bidirectional 3D–MPR crosshair sync, and 4D HDR source entry/dwell/transit/exit animation.
 - **Paired Dual-TLE Large-Cavity Scoring & CPE Advisor:** Simultaneous shared-track collision-kerma estimation of $D_{m,m}$ and large-cavity $D_{w,m}^{\mathrm{LC}}$ using densified NIST XCOM tables (preserving the Argon K-edge at 3.2029 keV), paired with coupled photon–electron transport for charged-particle equilibrium (CPE) checks near $^{60}\mathrm{Co}$ sources and high-$Z$ shields.
 - **Public Peer-Reviewed Source & Applicator Library (`02_source_applicator_lib/`):** 29 AAPM TG-186 / ICRU Report 46 media, 6 HDR sources ($^{192}\mathrm{Ir}$ TG-186, GammaMed Plus, VariSource VS2000; $^{60}\mathrm{Co}$ Co0.A86, GK60M21; $^{169}\mathrm{Yb}$ Model 4140), 2 permanent LDR seeds ($^{125}\mathrm{I}$ OncoSeed 6711, $^{103}\mathrm{Pd}$ TheraSeed 200) with simultaneous multi-seed interseed attenuation (ISA-ON), and 3 public gynecologic applicators — zero proprietary vendor blueprints.
@@ -70,7 +70,7 @@ python -m venv .venv
 # Activate: .\.venv\Scripts\Activate.ps1 (Windows PowerShell) or source .venv/bin/activate (Linux/macOS)
 pip install -e "01_software[all,dev]"
 
-# 2. Run the full 60-test verification suite (zero warnings)
+# 2. Run the full 69-test verification suite (zero warnings)
 pytest 01_software/tests -v -W error
 
 # 3. Launch the graphical workstation (try 'Demo: HDR' or 'Demo: LDR')
@@ -91,14 +91,14 @@ python -m topas_brachy advise Co60_BEBIG_Co0A86 --min-dist-mm 4.0
 
 | Verification Domain | Summary Result (Verified on OpenTOPAS v4.0.0 / Geant4 11.1.3) |
 |---|---|
-| **Workstation & 3D Registration** | `60/60` pytest PASS (0 warnings); `0.0000 mm` asymmetric 3D landmark error; `0.000%` GUI-vs-CLI MC target $D_{90}$ parity (HDR & 27-seed LDR); p95 UI tick `75.9–76.2 ms` |
-| **Six-Source HDR TG-43U1** | $\Lambda$ within `0.10%–0.92%` of CLRP; $g_L(r)$ max $|\Delta| \le 0.74\%$; $F(r,\theta)$ ($20^\circ$–$160^\circ$) max $|\Delta| \le 1.21\%$ |
-| **Paired Dual-TLE & Finite Cavities** | Cortical-bone $D_{m,m}/D_{w,m}$ ratio FOM gain `13×–160×` over equal-cost unpaired runs (`+2.41%` time overhead); coupled `0.1–10.0 mm` water cavities bridge Bragg–Gray to TG-186 large-cavity limits |
-| **Matched-Physics CPE** | Confirms $^{60}\mathrm{Co}$ near-field buildup (`+7.5%–7.9%` at `3 mm`) and high-$Z$ interface perturbations under matched `g4em-penelope` and `g4em-livermore` |
+| **Workstation & 3D Registration** | `69/69` pytest PASS (0 warnings); `0.0000 mm` asymmetric 3D landmark error; `0.000%` GUI-vs-CLI MC target $D_{90}$ parity (HDR & 27-seed LDR); p95 UI tick `75.9–76.2 ms` (max `198.4 ms`) |
+| **Six-Source HDR TG-43U1** | $\Lambda$ within `0.10%–0.92%` of CLRP; $g_L(r)$ max $|\Delta| \le 0.74\%$; $F(r,\theta)$ max $|\Delta| \le 1.21\%$ ($20^\circ$–$160^\circ$) and $\le 3.08\%$ ($10^\circ$–$170^\circ$) |
+| **Paired Dual-TLE & Finite Cavities** | Cortical-bone $D_{m,m}/D_{w,m}^{\mathrm{LC}}$ ratio FOM gain `10.8×–147.1×` (independent-quadrature unpaired baseline; `196×–27,672×` in soft tissue/PMMA; `+2.41%` time overhead); coupled `0.1–10.0 mm` water cavities at `10 mm` demonstrate transition from small-cavity toward intermediate/large-cavity behavior (still below asymptotic large-cavity limit at `10 mm`) |
+| **Matched-Physics CPE** | Confirms $^{60}\mathrm{Co}$ near-field buildup (`+7.5%–7.9%` at `3 mm`) under matched `g4em-penelope` and `g4em-livermore` (radial), and high-$Z$ interface perturbations (`+9.3%` bone, `+61.3%` / `-20.6%` Densimet) under matched `g4em-penelope` |
 | **WG-DCAB Cervical HDR Models A & B** | Target $D_{90}$ within `+0.82%` (Model A) and `+0.30%` (Model B) vs. MCNP6; local `3%/2 mm` Gamma `99.52%` / `99.58%` (global `2%/2 mm`: `99.97%`) |
 | **WG-DCAB 58-Seed $^{125}\mathrm{I}$ Prostate LDR** | Global `3%/2 mm` Gamma (`144 Gy`, `eb_gui` ref) `99.82%–99.99%` across TC3–TC6; decoupled grid matrix isolates spacing, sub-voxel phase, and trilinear boundary bleeding |
 
-Summary JSON datasets from the verification suite are archived in [`validation_summaries/`](validation_summaries/). Public CC-BY-4.0 benchmark datasets (Peppa et al., 2026: `doi:10.5281/zenodo.15720996`; Akbari et al., 2026: `doi:10.5281/zenodo.15282647`) are not redistributed in Git and can be fetched reproducibly using [`05_open_source_test_cases/`](05_open_source_test_cases/).
+Summary JSON datasets from the verification suite — including the exact R4 statistical single-source-of-truth summary ([`validation_summaries/r4_verified_stats_ssot.json`](validation_summaries/r4_verified_stats_ssot.json)) — are archived in [`validation_summaries/`](validation_summaries/). Public CC-BY-4.0 benchmark datasets (Peppa et al., 2026: `doi:10.5281/zenodo.15720996`; Akbari et al., 2026: `doi:10.5281/zenodo.15282647`) are not redistributed in Git and can be fetched reproducibly using [`05_open_source_test_cases/`](05_open_source_test_cases/).
 
 ---
 
@@ -106,7 +106,7 @@ Summary JSON datasets from the verification suite are archived in [`validation_s
 
 ```text
 topas_brachy/
-├── 01_software/                # Python package (topas-brachy v2.0.0), PySide6 + VTK 3D GUI, CLI & 60 pytest tests
+├── 01_software/                # Python package (topas-brachy v2.0.1), PySide6 + VTK 3D GUI, CLI & 69 pytest tests
 ├── 02_source_applicator_lib/   # 29 TG-186/ICRU-46 media, 6 HDR + 2 LDR sources, 3 GYN applicators, Muen tables
 ├── 05_open_source_test_cases/  # Reproducible download scripts & manifest for public CC-BY-4.0 benchmarks
 ├── docs/                       # Illustrated English User Guide (Markdown + PDF + screenshots) & Live 4D GUI Tutorial Video (media/)
@@ -117,7 +117,7 @@ topas_brachy/
 ├── INSTALL_AND_RUN.md          # Installation, demos, CLI & OpenTOPAS environment setup
 ├── LICENSE                     # Verbatim MIT License
 ├── THIRD_PARTY_NOTICES.md      # OpenTOPAS MIT, NIST XCOM, NNDC, CLRP & CC-BY-4.0 attributions
-└── requirements_lock.txt       # 47 pinned runtime, GUI, 3D & test dependencies
+└── requirements_lock.txt       # 47 pinned runtime, GUI, 3D & test dependencies (Python 3.13 reference lock; use `pip install -e "01_software[all,dev]"` on Python 3.10–3.12)
 ```
 
 ---

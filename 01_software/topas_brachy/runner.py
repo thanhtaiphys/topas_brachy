@@ -12,6 +12,7 @@ import math
 import os
 import re
 import subprocess
+import sys
 import tarfile
 import tempfile
 import time
@@ -217,7 +218,11 @@ class OpenTOPASRunResult:
 
 
 class WSLOpenTOPASRunner:
-    """Stages OpenTOPAS PCF + 02_source_applicator_lib (+ optional DICOM CT) into WSL and runs OpenTOPAS."""
+    """Stages OpenTOPAS PCF + 02_source_applicator_lib (+ optional DICOM CT) and runs OpenTOPAS.
+
+    Automatically bridges via `wsl --exec bash -lc` on Windows and runs native `bash -lc` directly
+    on Linux/macOS hosts (overrideable with `use_wsl=True/False`).
+    """
 
     def __init__(
         self,
@@ -226,12 +231,20 @@ class WSLOpenTOPASRunner:
         topas_cmd: Optional[str] = None,
         timeout_s: Optional[float] = None,
         sk_cache: Optional[SKCalibrationCache] = None,
+        use_wsl: Optional[bool] = None,
     ) -> None:
         self.lib = lib if lib is not None else SourceApplicatorLibrary()
         self.wsl_base_dir = wsl_base_dir or os.environ.get("TOPAS_BRACHY_WSL_BASE", "$HOME/topas_brachy_runs")
         self.topas_cmd = topas_cmd or os.environ.get("TOPAS_CMD", "$HOME/shellScripts/topas")
         self.timeout_s = timeout_s
         self.sk_cache = sk_cache if sk_cache is not None else SKCalibrationCache()
+        self.use_wsl = sys.platform.startswith("win") if use_wsl is None else bool(use_wsl)
+
+    def _build_shell_cmd(self, bash_script: str, args: Optional[List[str]] = None) -> List[str]:
+        prefix = ["wsl", "--exec", "bash", "-lc", bash_script, "_"] if self.use_wsl else ["bash", "-lc", bash_script, "_"]
+        if args:
+            prefix.extend(args)
+        return prefix
 
     def _run_wsl(
         self,
@@ -241,9 +254,7 @@ class WSLOpenTOPASRunner:
         timeout_s: Optional[float] = None,
         cancel_callback: Optional[Callable[[], bool]] = None,
     ) -> subprocess.CompletedProcess:
-        cmd = ["wsl", "--exec", "bash", "-lc", bash_script, "_"]
-        if args:
-            cmd.extend(args)
+        cmd = self._build_shell_cmd(bash_script, args=args)
         eff_timeout = timeout_s if timeout_s is not None else self.timeout_s
         if cancel_callback is None:
             return subprocess.run(
@@ -596,3 +607,7 @@ class WSLOpenTOPASRunner:
                 results = list(pool.map(_exec_one, shard_specs))
         results.sort(key=lambda item: item[0])
         return results
+
+
+# Cross-platform alias (Windows WSL2 + native Linux/macOS)
+OpenTOPASRunner = WSLOpenTOPASRunner

@@ -4,4 +4,4 @@
 # Non-clinical research & educational software only. Strict Zero-PHI governance.
 """
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"

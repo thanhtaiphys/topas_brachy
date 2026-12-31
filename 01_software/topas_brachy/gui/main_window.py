@@ -91,6 +91,7 @@ from ..models import BrachyPlan, CTVolume, DVHMetrics, DoseGrid, SimulationConfi
 from ..pcf_generator import (
     build_4d_delivery_timeline,
     compute_min_interseed_clearance_mm,
+    compute_safe_entry_offset_mm,
     generate_plan_mbdca_pcf_with_metadata,
 )
 from ..radiobiology import (
@@ -240,6 +241,8 @@ class OpenTOPASWorker(QThread):
                 applicator_rot_deg=self.applicator_rot_deg,
                 grid_center_mm=self.grid_center_mm,
             )
+            for warn_msg in meta.safeguard_warnings:
+                self.log_append.emit(f"[WARNING] {warn_msg}")
 
             self.status_update.emit("Step 1/2: Resolving self-consistent in-vacuum S_K calibration (SHA-256 cached)...")
             self._emit_telemetry("S_K Calibration", 15, f"0 / {meta.total_scheduled_histories:,}", time.perf_counter() - t0, None)
@@ -297,7 +300,7 @@ class OpenTOPASWorker(QThread):
                 self.log_append.emit(f"[Step 2] Resumed SHA-256 & L1-verified checkpoint from {mbdca_dir}")
                 self._emit_telemetry("Resumed Checkpoint", 85, f"{meta.total_scheduled_histories:,} / {meta.total_scheduled_histories:,}", time.perf_counter() - t0, 0.0, sk_unc_str)
             else:
-                self.status_update.emit("Step 2/2: Executing OpenTOPAS MBDCA transport in WSL...")
+                self.status_update.emit("Step 2/2: Executing OpenTOPAS MBDCA transport...")
                 self._emit_telemetry("Running OpenTOPAS", 40, f"Running {meta.total_scheduled_histories:,}", time.perf_counter() - t0, None, sk_unc_str)
                 mc_res = runner.run_pcf(
                     "gui_mbdca_run",
@@ -1885,7 +1888,13 @@ class TopasBrachyMainWindow(QMainWindow):
 
         for ch in self.plan.channels:
             ch.transit_speed_cm_s = float(self.spn_v_transit.value())
-        segs, summary = build_4d_delivery_timeline(self.plan)
+        entry_off = compute_safe_entry_offset_mm(
+            plan=self.plan,
+            lib=self.lib,
+            applicator_id=self.plan.applicator_id,
+            source_model_id=self.plan.source_model_id,
+        )
+        segs, summary = build_4d_delivery_timeline(self.plan, entry_offset_mm=entry_off)
         self._timeline_4d_segments = segs
         self._timeline_4d_total_s = float(summary["total_time_s"])
         self.lbl_timeline.setText(
@@ -2561,7 +2570,7 @@ class TopasBrachyMainWindow(QMainWindow):
             ax = fig.add_subplot(2, 1, 1)
             ax.axis("off")
             lines = [
-                "topas_brachy v2.0 — Brachytherapy Dosimetry & Radiobiology Dossier",
+                "topas_brachy v2.0.1 — Brachytherapy Dosimetry & Radiobiology Dossier",
                 "NON-CLINICAL RESEARCH & EDUCATIONAL REPORT ONLY (ZERO-PHI)",
                 f"Data State: {self._data_origin_tag} | Results Stale: {self._results_stale}",
                 f"Plan: {self.plan.plan_label if self.plan else 'N/A'} ({self.plan.modality if self.plan else 'N/A'}) | Source: {self.plan.source_model_id if self.plan else 'N/A'}",

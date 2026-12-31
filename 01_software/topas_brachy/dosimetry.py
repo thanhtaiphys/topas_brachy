@@ -292,16 +292,23 @@ def compute_tg43_dose_grid(
             else:
                 rho = r_clamped * sin_th
                 z_par = r_clamped * cos_th
-                beta = np.abs(np.arctan2(rho, z_par - half_l) - np.arctan2(rho, z_par + half_l))
-                on_axis = sin_th < 1e-6
+                # Physical finite-capsule radius floor (0.4 mm = 0.04 cm) prevents near-axis
+                # line-source 1/rho singularity for voxels lying inside the seed/capsule core.
+                r_cap_floor = 0.04
+                inside_seg = np.abs(z_par) <= (half_l + 0.02)
+                rho_eff = np.where(inside_seg, np.maximum(rho, r_cap_floor), rho)
+                beta = np.abs(np.arctan2(rho_eff, z_par - half_l) - np.arctan2(rho_eff, z_par + half_l))
+                on_axis = (sin_th < 1e-6) & (~inside_seg)
                 G_val = np.empty_like(r_clamped)
                 if np.any(on_axis):
-                    r_ax = np.maximum(r_clamped[on_axis], half_l + 1e-4)
-                    G_val[on_axis] = 1.0 / np.maximum(r_ax * r_ax - half_l * half_l, 1e-8)
+                    r_ax = np.maximum(r_clamped[on_axis], half_l + r_cap_floor)
+                    G_val[on_axis] = 1.0 / np.maximum(r_ax * r_ax - half_l * half_l, 1e-6)
                 off = ~on_axis
-                G_val[off] = beta[off] / (L_cm * rho[off])
+                G_val[off] = beta[off] / (L_cm * np.maximum(rho_eff[off], 1e-6))
 
-            gL_val = np.interp(r_clamped, gl_r, gl_v)
+            # AAPM TG-43U1 log-linear interpolation of g_L(r) prevents linear overshoot on sparse
+            # low-energy (I-125 / Pd-103) radial dose function tables.
+            gL_val = np.exp(np.interp(r_clamped, gl_r, np.log(np.maximum(gl_v, 1e-30))))
             if use_2d:
                 theta_deg = np.arccos(cos_th) * rad_to_deg
                 F_val = _bilinear_interp_2d_anisotropy(r_clamped, theta_deg, f_r_grid, f_th_grid, f_mat)
@@ -517,6 +524,7 @@ def compute_gamma_3d(
 
     thresh = (dose_threshold_pct / 100.0) * d_norm_ref
     active = finite_ref & finite_evl & (ref >= thresh)
+    all_finite_evl = bool(np.all(finite_evl))
     evl = np.where(finite_evl, evl_raw, 0.0)
     if eval_mask is not None:
         m = np.asarray(eval_mask, dtype=bool)
@@ -556,13 +564,15 @@ def compute_gamma_3d(
     inv_dta2 = 1.0 / (dta_mm * dta_mm)
 
     # Exact convex-hull dose lower bound across the enclosing integer neighborhood:
-    # Every valid trilinear interpolation inside any cell touched by the search sphere
-    # lies strictly within [e_min, e_max], so min_dd_sq is an exact (zero-approximation) lower bound!
+    # Non-finite eval voxels are excluded (+inf for min, -inf for max) so NaN borders
+    # never fabricate artificial 0.0 Gy dose matches!
     Rz_int = max(abs(divmod(rz, mz)[0] + 1), abs(divmod(-rz, mz)[0])) if nz > 1 else 0
     Ry_int = max(abs(divmod(ry, my)[0] + 1), abs(divmod(-ry, my)[0])) if ny > 1 else 0
     Rx_int = max(abs(divmod(rx, mx)[0] + 1), abs(divmod(-rx, mx)[0])) if nx > 1 else 0
-    e_min_3d = minimum_filter(evl, size=(2 * Rz_int + 1, 2 * Ry_int + 1, 2 * Rx_int + 1), mode="nearest")
-    e_max_3d = maximum_filter(evl, size=(2 * Rz_int + 1, 2 * Ry_int + 1, 2 * Rx_int + 1), mode="nearest")
+    evl_for_min = evl if all_finite_evl else np.where(finite_evl, evl_raw, np.inf)
+    evl_for_max = evl if all_finite_evl else np.where(finite_evl, evl_raw, -np.inf)
+    e_min_3d = minimum_filter(evl_for_min, size=(2 * Rz_int + 1, 2 * Ry_int + 1, 2 * Rx_int + 1), mode="nearest")
+    e_max_3d = maximum_filter(evl_for_max, size=(2 * Rz_int + 1, 2 * Ry_int + 1, 2 * Rx_int + 1), mode="nearest")
     min_dd_act = np.maximum(0.0, np.maximum(e_min_3d[az, ay, ax_i] - r_act, r_act - e_max_3d[az, ay, ax_i]))
     min_dd_sq_act = (min_dd_act * min_dd_act) * inv_dd2
 
@@ -594,6 +604,7 @@ def compute_gamma_3d(
 
     # Flatten contiguous 3D array for ultra-fast 1D stride indexing (zero 3D tuple overhead)
     evl_flat = np.ascontiguousarray(evl, dtype=np.float64).ravel()
+    fin_evl_flat = None if all_finite_evl else np.ascontiguousarray(finite_evl, dtype=bool).ravel()
     sz_s = int(ny * nx)
     sy_s = int(nx)
     base_flat = az * sz_s + ay * sy_s + ax_i
@@ -614,6 +625,12 @@ def compute_gamma_3d(
             continue
         idx_v = rem_idx[in_b]
         p = base_flat[idx_v] + (qz * sz_s + qy * sy_s + qx)
+        if fin_evl_flat is not None:
+            ok_fin = fin_evl_flat[p]
+            if not np.any(ok_fin):
+                continue
+            idx_v = idx_v[ok_fin]
+            p = p[ok_fin]
         diff = evl_flat[p] - r_act[idx_v]
         cand = d2_norm + (diff * diff) * (inv_dd2[idx_v] if local_gamma else inv_dd2)
         gamma_sq_act[idx_v] = np.minimum(gamma_sq_act[idx_v], cand)
@@ -622,12 +639,22 @@ def compute_gamma_3d(
     # Precomputing exact 2x2x2 cube [cube_min, cube_max] in ~4 ms lets us prune >95% of voxels
     # per integer cube (qz, qy, qx) using ONLY two scalar lookups BEFORE fetching any corners!
     if sub_shifts:
-        # Exact 2x2x2 cube bounds over edge-padded array (exact for interior & valid bound on +border)
+        # Exact 2x2x2 cube bounds over edge-padded array (ignoring NaN corners when present)
         evl_p = np.pad(evl, ((0, 1), (0, 1), (0, 1)), mode="edge")
-        cmin_x = np.minimum(evl_p[:, :, :-1], evl_p[:, :, 1:])
+        evl_p_min = evl_p if all_finite_evl else np.pad(evl_for_min, ((0, 1), (0, 1), (0, 1)), mode="edge")
+        evl_p_max = evl_p if all_finite_evl else np.pad(evl_for_max, ((0, 1), (0, 1), (0, 1)), mode="edge")
+        fin_p_flat = (
+            None
+            if all_finite_evl
+            else np.ascontiguousarray(
+                np.pad(finite_evl, ((0, 1), (0, 1), (0, 1)), mode="constant", constant_values=False),
+                dtype=bool,
+            ).ravel()
+        )
+        cmin_x = np.minimum(evl_p_min[:, :, :-1], evl_p_min[:, :, 1:])
         cmin_xy = np.minimum(cmin_x[:, :-1, :], cmin_x[:, 1:, :])
         cube_min_flat = np.ascontiguousarray(np.minimum(cmin_xy[:-1, :, :], cmin_xy[1:, :, :])).ravel()
-        cmax_x = np.maximum(evl_p[:, :, :-1], evl_p[:, :, 1:])
+        cmax_x = np.maximum(evl_p_max[:, :, :-1], evl_p_max[:, :, 1:])
         cmax_xy = np.maximum(cmax_x[:, :-1, :], cmax_x[:, 1:, :])
         cube_max_flat = np.ascontiguousarray(np.maximum(cmax_xy[:-1, :, :], cmax_xy[1:, :, :])).ravel()
 
@@ -667,6 +694,7 @@ def compute_gamma_3d(
                 W[5, col] = wz * omy * wx
                 W[6, col] = wz * wy * omx
                 W[7, col] = wz * wy * wx
+            W_nz = (W > 1e-12).astype(np.float64)
             max_dz = int(req_z.max())
             max_dy = int(req_y.max())
             max_dx = int(req_x.max())
@@ -683,7 +711,7 @@ def compute_gamma_3d(
             )
             cube_list.append((
                 pts[0][0], qz, qy, qx, max_dz, max_dy, max_dx,
-                qz * sz_s + qy * sy_s + qx, c_offsets, W, d2_vec, req_z, req_y, req_x,
+                qz * sz_s + qy * sy_s + qx, c_offsets, W, W_nz, d2_vec, req_z, req_y, req_x,
             ))
         cube_list.sort(key=lambda t: t[0])
 
@@ -699,7 +727,7 @@ def compute_gamma_3d(
         blk_size = 4096
         for (
             d2_cube_min, qz, qy, qx, max_dz, max_dy, max_dx,
-            hull_off, c_offsets, W, d2_vec, req_z, req_y, req_x,
+            hull_off, c_offsets, W, W_nz, d2_vec, req_z, req_y, req_x,
         ) in cube_list:
             rem = w_g > (d2_cube_min + w_m - 1e-12)
             n_rem = int(np.count_nonzero(rem))
@@ -766,6 +794,12 @@ def compute_gamma_3d(
                     E *= E
                     E *= (w_inv[ib, None] if w_inv is not None else inv_dd2)
                     E += d2_vec[None, :]
+                    if fin_p_flat is not None:
+                        inv_c = np.empty((ib.size, 8), dtype=np.float64)
+                        for j, off in enumerate(c_offsets):
+                            inv_c[:, j] = ~fin_p_flat[pb + off]
+                        bad_pts = (inv_c @ W_nz) > 0.0
+                        E = np.where(bad_pts, np.inf, E)
                     w_g[ib] = np.minimum(w_g[ib], E.min(axis=1))
 
             if not np.all(full_in):
@@ -788,6 +822,11 @@ def compute_gamma_3d(
                     & (iy_bd[:, None] + req_y[None, :] < ny)
                     & (ix_bd[:, None] + req_x[None, :] < nx)
                 )
+                if fin_p_flat is not None:
+                    inv_cb = np.empty((iv_bd.size, 8), dtype=np.float64)
+                    for j, off in enumerate(c_offsets):
+                        inv_cb[:, j] = ~fin_p_flat[p_bd + off]
+                    valid_pts &= (inv_cb @ W_nz) == 0.0
                 E_bd = np.where(valid_pts, E_bd, np.inf)
                 w_g[iv_bd] = np.minimum(w_g[iv_bd], E_bd.min(axis=1))
 

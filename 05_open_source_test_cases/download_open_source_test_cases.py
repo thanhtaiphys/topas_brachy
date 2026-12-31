@@ -87,7 +87,7 @@ def _download(url: str, dst: Path) -> None:
     if dst.exists() and dst.stat().st_size > 0:
         return
     dst.parent.mkdir(parents=True, exist_ok=True)
-    req = urllib.request.Request(url, headers={"User-Agent": "topas-brachy/2.0.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "topas-brachy/2.0.1"})
     tmp = dst.with_suffix(dst.suffix + ".part")
     try:
         with urllib.request.urlopen(req, timeout=180) as r, open(tmp, "wb") as f:
@@ -118,15 +118,45 @@ def _extract_recursive_zips(root_dir: Path) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Download public open-source brachytherapy DICOM benchmark datasets.")
+    parser = argparse.ArgumentParser(description="Download and SHA-256-verify public open-source brachytherapy DICOM benchmark datasets.")
     parser.add_argument("--no-extract", action="store_true", help="Download archives only without unzipping.")
+    parser.add_argument(
+        "--update-manifest",
+        action="store_true",
+        help="Rewrite DOWNLOAD_MANIFEST.json with current SHA-256 hashes (maintainer mode; default verifies against pinned manifest).",
+    )
     args = parser.parse_args()
+
+    manifest_path = BASE_DIR / "DOWNLOAD_MANIFEST.json"
+    pinned_hashes: dict[str, str] = {}
+    if manifest_path.exists():
+        try:
+            pinned_data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            pinned_hashes = {
+                str(ent["id"]): str(ent["zip_sha256"])
+                for ent in pinned_data.get("datasets", [])
+                if "id" in ent and "zip_sha256" in ent
+            }
+        except Exception as exc:
+            if not args.update_manifest:
+                raise RuntimeError(f"Failed to parse pinned manifest {manifest_path}: {exc}") from exc
+
+    def _verify_or_record(ds_id: str, zpath: Path) -> str:
+        got = _sha256(zpath)
+        exp = pinned_hashes.get(ds_id)
+        if exp and not args.update_manifest and got.lower() != exp.lower():
+            raise RuntimeError(
+                f"SHA-256 mismatch for {ds_id} ({zpath.name}): got {got}, expected pinned {exp}. "
+                "Delete the corrupted archive and re-run, or pass --update-manifest if upstream intentionally changed."
+            )
+        return got
 
     records = []
     for ds in DATASETS:
         zpath = BASE_DIR / ds["filename"]
         print(f"[Zenodo] {ds['id']} ({ds['license']})...")
         _download(ds["url"], zpath)
+        digest = _verify_or_record(ds["id"], zpath)
         exdir = BASE_DIR / ds["id"]
         if not args.no_extract:
             if not exdir.exists():
@@ -141,15 +171,17 @@ def main() -> int:
         records.append({
             **ds,
             "zip_bytes": zpath.stat().st_size,
-            "zip_sha256": _sha256(zpath),
+            "zip_sha256": digest,
         })
 
     clrp_dir = BASE_DIR / "CLRP_eb_gui_Public"
     clrp_dir.mkdir(parents=True, exist_ok=True)
     for fname, url in CLRP_FILES:
         zpath = clrp_dir / fname
+        ds_id = f"CLRP_eb_gui_{zpath.stem}"
         print(f"[GitHub CLRP eb_gui] {fname}...")
         _download(url, zpath)
+        digest = _verify_or_record(ds_id, zpath)
         if not args.no_extract:
             ex = clrp_dir / zpath.stem
             if not ex.exists():
@@ -161,17 +193,20 @@ def main() -> int:
                     shutil.rmtree(ex, ignore_errors=True)
                     raise
         records.append({
-            "id": f"CLRP_eb_gui_{zpath.stem}",
+            "id": ds_id,
             "doi": "github.com/clrp-code/eb_gui",
             "license": "GNU AGPLv3 (local only)",
             "url": url,
             "filename": f"CLRP_eb_gui_Public/{fname}",
             "zip_bytes": zpath.stat().st_size,
-            "zip_sha256": _sha256(zpath),
+            "zip_sha256": digest,
         })
 
-    (BASE_DIR / "DOWNLOAD_MANIFEST.json").write_text(json.dumps({"datasets": records}, indent=2), encoding="utf-8")
-    print(f"Done! Verified {len(records)} public benchmark archives in {BASE_DIR}")
+    if args.update_manifest or not manifest_path.exists():
+        manifest_path.write_text(json.dumps({"datasets": records}, indent=2) + "\n", encoding="utf-8")
+        print(f"Updated manifest with {len(records)} SHA-256 digests in {manifest_path}")
+    else:
+        print(f"Done! SHA-256 verified {len(records)} public benchmark archives against {manifest_path.name}")
     return 0
 
 

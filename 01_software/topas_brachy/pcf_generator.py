@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import logging
 import math
 import re
 from typing import Dict, List, Optional, Tuple
@@ -14,6 +15,8 @@ from .ct_materials import DEFAULT_TG186_HU_TABLE, TissueBin, generate_topas_hu_m
 from .geometry_transform import topas_local_to_parent_matrix, unit_vector_to_topas_euler_deg
 from .models import BrachyPlan, CTVolume, SimulationConfig
 from .source_library import SourceApplicatorLibrary
+
+_LOG = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -47,6 +50,8 @@ class GeneratedPCFMetadata:
     effective_physics_list: str = "g4em-penelope"
     grid_center_mm: Tuple[float, float, float] = (0.0, 0.0, 0.0)
     interseed_attenuation: bool = False
+    safeguard_warnings: Tuple[str, ...] = ()
+    entry_offset_mm: float = 100.0
 
 
 def _segment_segment_distance_mm(
@@ -541,6 +546,33 @@ def _largest_remainder_allocate(total_histories: int, weights: List[float]) -> L
     return floors
 
 
+def compute_safe_entry_offset_mm(
+    plan: BrachyPlan,
+    lib: Optional[SourceApplicatorLibrary] = None,
+    applicator_id: Optional[str] = None,
+    source_model_id: Optional[str] = None,
+    applicator_trans_mm: Tuple[float, float, float] = (0.0, 0.0, 0.0),
+    default_offset_mm: float = 100.0,
+) -> float:
+    """Compute safe proximal entry offset clamped inside applicator lumen minus proximal source cable."""
+    dwells = [d for d in plan.all_dwells if d.dwell_time_s > 0.0]
+    app_id = applicator_id if applicator_id is not None else plan.applicator_id
+    if not app_id or not dwells:
+        return float(default_offset_mm)
+    eff_lib = lib if lib is not None else SourceApplicatorLibrary()
+    src_id = source_model_id or plan.source_model_id
+    try:
+        app_info = eff_lib.get_applicator_info(app_id)
+        src_info = eff_lib.get_source_info(src_id)
+    except Exception:
+        return float(default_offset_mm)
+    lumen_z_min = float(app_info.get("lumen_z_min_mm", -50.0)) + float(applicator_trans_mm[2])
+    cable_len = abs(float(src_info.get("proximal_cable_end_mm", -10.0)))
+    min_dwell_z = min(d.position_mm[2] for d in dwells)
+    max_safe_offset = max(2.0, min_dwell_z - (lumen_z_min + cable_len + 1.0))
+    return float(min(45.0, max_safe_offset))
+
+
 def build_4d_delivery_timeline(
     plan: BrachyPlan,
     entry_offset_mm: float = 100.0,
@@ -549,9 +581,10 @@ def build_4d_delivery_timeline(
 ) -> Tuple[List[TimelineSegment], Dict[str, float]]:
     """Construct exact chronological 4D source trajectory (dwells + inter-dwell + entry/exit transit).
 
-    Routes TRANSIT_IN strictly along the catheter dwell polyline (entry -> proximal last dwell
-    -> ... -> distal first dwell) so curved catheters never shortcut across tissue chords!
-    Maintains strict physical time conservation:
+    Supports both distal-to-proximal stepping (standard HDR retraction: dwells[-1] proximal)
+    and proximal-to-distal stepping (explicitly increasing DICOM ControlPointRelativePosition:
+    dwells[0] proximal), routing TRANSIT_IN and TRANSIT_OUT along the catheter dwell polyline
+    without tissue shortcuts. Maintains strict physical time conservation:
       total_time_s == total_dwell_time_s + total_transit_time_s.
     """
     segments: List[TimelineSegment] = []
@@ -568,20 +601,39 @@ def build_4d_delivery_timeline(
         v_io_mm_s = max(float(v_io_cm_s) * 10.0, 1.0)
         v_step_mm_s = max(float(v_st_cm_s) * 10.0, 1.0)
 
-        last_d = dwells[-1]
-        ux, uy, uz = last_d.orientation_vec
+        # Detect proximal-to-distal stepping when DICOM ControlPointRelativePosition is strictly
+        # increasing (e.g., 10 -> 20 -> 30 mm) and points along +orientation_vec; otherwise assume
+        # standard clinical distal-to-proximal stepping where dwells[-1] is proximal.
+        rel_pos = [float(d.relative_position_mm) for d in dwells]
+        prox_to_dist = False
+        if len(dwells) >= 2 and all(rel_pos[i + 1] > rel_pos[i] + 1e-6 for i in range(len(dwells) - 1)):
+            u0 = dwells[0].orientation_vec
+            step_vec = (
+                dwells[-1].position_mm[0] - dwells[0].position_mm[0],
+                dwells[-1].position_mm[1] - dwells[0].position_mm[1],
+                dwells[-1].position_mm[2] - dwells[0].position_mm[2],
+            )
+            if (step_vec[0] * u0[0] + step_vec[1] * u0[1] + step_vec[2] * u0[2]) > 0.0:
+                prox_to_dist = True
+
+        prox_d = dwells[0] if prox_to_dist else dwells[-1]
+        ux, uy, uz = prox_d.orientation_vec
         un = math.sqrt(ux * ux + uy * uy + uz * uz) or 1.0
         ux, uy, uz = ux / un, uy / un, uz / un
         eff_offset = max(0.0, float(entry_offset_mm))
         entry_pos = (
-            last_d.position_mm[0] - ux * eff_offset,
-            last_d.position_mm[1] - uy * eff_offset,
-            last_d.position_mm[2] - uz * eff_offset,
+            prox_d.position_mm[0] - ux * eff_offset,
+            prox_d.position_mm[1] - uy * eff_offset,
+            prox_d.position_mm[2] - uz * eff_offset,
         )
 
-        # 1. Transit IN along catheter polyline: entry_pos -> last_d -> ... -> first_d
-        in_waypoints = [entry_pos] + [d.position_mm for d in reversed(dwells)]
-        in_orients = [last_d.orientation_vec] + [d.orientation_vec for d in reversed(dwells)]
+        # 1. Transit IN along catheter polyline from entry_pos to first active dwell
+        if prox_to_dist:
+            in_waypoints = [entry_pos, dwells[0].position_mm]
+            in_orients = [prox_d.orientation_vec, dwells[0].orientation_vec]
+        else:
+            in_waypoints = [entry_pos] + [d.position_mm for d in reversed(dwells)]
+            in_orients = [prox_d.orientation_vec] + [d.orientation_vec for d in reversed(dwells)]
         for wp_i in range(len(in_waypoints) - 1):
             p0, p1 = in_waypoints[wp_i], in_waypoints[wp_i + 1]
             dist = math.dist(p0, p1)
@@ -608,14 +660,22 @@ def build_4d_delivery_timeline(
                     t_cur += dt_step
                     transit_sum += dt_step
 
-        # 3. Transit OUT from proximal last dwell -> catheter entry
-        dist_out = math.dist(last_d.position_mm, entry_pos)
-        if dist_out > 1e-9:
-            dt_out = dist_out / v_io_mm_s
-            euler_last = unit_vector_to_topas_euler_deg(last_d.orientation_vec)
-            segments.append(TimelineSegment("TRANSIT_OUT", ch.channel_number, t_cur, t_cur + dt_out, last_d.position_mm, entry_pos, euler_last))
-            t_cur += dt_out
-            transit_sum += dt_out
+        # 3. Transit OUT along catheter polyline from last dwell back to entry_pos
+        if prox_to_dist:
+            out_waypoints = [d.position_mm for d in reversed(dwells)] + [entry_pos]
+            out_orients = [d.orientation_vec for d in reversed(dwells)] + [prox_d.orientation_vec]
+        else:
+            out_waypoints = [prox_d.position_mm, entry_pos]
+            out_orients = [prox_d.orientation_vec, prox_d.orientation_vec]
+        for wp_i in range(len(out_waypoints) - 1):
+            p0, p1 = out_waypoints[wp_i], out_waypoints[wp_i + 1]
+            dist_out = math.dist(p0, p1)
+            if dist_out > 1e-9:
+                dt_out = dist_out / v_io_mm_s
+                euler_out = unit_vector_to_topas_euler_deg(out_orients[wp_i])
+                segments.append(TimelineSegment("TRANSIT_OUT", ch.channel_number, t_cur, t_cur + dt_out, p0, p1, euler_out))
+                t_cur += dt_out
+                transit_sum += dt_out
 
     summary = {
         "total_dwell_time_s": dwell_sum,
@@ -802,12 +862,20 @@ def generate_plan_mbdca_pcf_with_metadata(
     # is verified 0-exception across 8 MT threads with <0.1% agreement.
     effective_physics_list = config.physics_list
     physics_note = ""
+    safeguard_warnings: List[str] = []
     if (
         config.scoring_mode == "analog"
         and config.threads != 1
         and config.physics_list == "g4em-penelope"
     ):
         effective_physics_list = "g4em-livermore"
+        msg = (
+            "Safeguard #3 auto-switch: g4em-penelope -> g4em-livermore for multi-threaded "
+            "Analog DoseToWater (prevents Geant4 11.1.3 MT G4Exception em0100; use threads=1 "
+            "to keep g4em-penelope explicitly)."
+        )
+        safeguard_warnings.append(msg)
+        _LOG.warning(msg)
         physics_note = (
             "# Safeguard #3 auto-switch: g4em-penelope -> g4em-livermore for MT Analog DoseToWater\n"
             "# (prevents Geant4 11.1.3 MT G4Exception em0100 in G4EmCalculator::ComputeTotalDEDX)\n"
@@ -822,14 +890,14 @@ def generate_plan_mbdca_pcf_with_metadata(
         raise ValueError("BrachyPlan contains zero positive dwell times")
 
     # Compute safe proximal entry offset clamped to applicator lumen minus proximal source cable length
-    entry_offset = 100.0
-    if config.applicator_id:
-        app_info = lib.get_applicator_info(config.applicator_id)
-        lumen_z_min = float(app_info.get("lumen_z_min_mm", -50.0)) + applicator_trans_mm[2]
-        cable_len = abs(float(src_info.get("proximal_cable_end_mm", -10.0)))
-        min_dwell_z = min(d.position_mm[2] for d in dwells)
-        max_safe_offset = max(2.0, min_dwell_z - (lumen_z_min + cable_len + 1.0))
-        entry_offset = min(45.0, max_safe_offset)
+    entry_offset = compute_safe_entry_offset_mm(
+        plan=plan,
+        lib=lib,
+        applicator_id=config.applicator_id,
+        source_model_id=config.source_model_id,
+        applicator_trans_mm=applicator_trans_mm,
+        default_offset_mm=100.0,
+    )
 
     if config.enable_4d_transit or transit_only:
         segments, timing = build_4d_delivery_timeline(
@@ -1026,15 +1094,17 @@ d:Ge/World/HLZ = {world_hl:.2f} cm
 s:Ge/World/Material = "WaterTG43"
 """
 
-    # Scorer block
+    # Scorer block (bind ReferencedDicomPatient in dicom_ct mode so RTDOSE inherits CT IPP & FrameOfReferenceUID)
+    ref_ct_dmm = 's:Sc/DoseDmm/ReferencedDicomPatient     = "PatientCT"\n' if phantom_mode == "dicom_ct" else ""
+    ref_ct_dwm = 's:Sc/DoseDwm/ReferencedDicomPatient     = "PatientCT"\n' if phantom_mode == "dicom_ct" else ""
     preinit_pos_cm = max(1.0, world_hl - 0.5)
     if config.scoring_mode == "dual_tle":
-        scorer_block = """# Simultaneous Correlated Dual-TLE Scoring: Dm,m (Muen.dat) + Dw,m (Muen_water_allZ.dat)
+        scorer_block = f"""# Simultaneous Correlated Dual-TLE Scoring: Dm,m (Muen.dat) + Dw,m (Muen_water_allZ.dat)
 s:Sc/DoseDmm/Quantity                   = "TrackLengthEstimator"
 sv:Sc/DoseDmm/Report                    = 1 "Sum"
 s:Sc/DoseDmm/InputFile                  = "data/Muen.dat"
 s:Sc/DoseDmm/Component                  = "DoseGrid"
-s:Sc/DoseDmm/OutputType                 = "DICOM"
+{ref_ct_dmm}s:Sc/DoseDmm/OutputType                 = "DICOM"
 b:Sc/DoseDmm/DICOMOutput32BitsPerPixel  = "True"
 s:Sc/DoseDmm/OutputFile                 = "Dose_Dmm"
 s:Sc/DoseDmm/IfOutputFileAlreadyExists  = "Overwrite"
@@ -1045,7 +1115,7 @@ s:Sc/DoseDwm/Quantity                   = "TrackLengthEstimator"
 sv:Sc/DoseDwm/Report                    = 1 "Sum"
 s:Sc/DoseDwm/InputFile                  = "data/Muen_water_allZ.dat"
 s:Sc/DoseDwm/Component                  = "DoseGrid"
-s:Sc/DoseDwm/OutputType                 = "DICOM"
+{ref_ct_dwm}s:Sc/DoseDwm/OutputType                 = "DICOM"
 b:Sc/DoseDwm/DICOMOutput32BitsPerPixel  = "True"
 s:Sc/DoseDwm/OutputFile                 = "Dose_Dwm"
 s:Sc/DoseDwm/IfOutputFileAlreadyExists  = "Overwrite"
@@ -1053,11 +1123,11 @@ b:Sc/DoseDwm/OutputToConsole            = "F"
 sv:Sc/DoseDwm/OnlyIncludeParticlesNamed = 1 "gamma"
 """
     elif config.scoring_mode == "tle_dmm":
-        scorer_block = """s:Sc/DoseDmm/Quantity                   = "TrackLengthEstimator"
+        scorer_block = f"""s:Sc/DoseDmm/Quantity                   = "TrackLengthEstimator"
 sv:Sc/DoseDmm/Report                    = 1 "Sum"
 s:Sc/DoseDmm/InputFile                  = "data/Muen.dat"
 s:Sc/DoseDmm/Component                  = "DoseGrid"
-s:Sc/DoseDmm/OutputType                 = "DICOM"
+{ref_ct_dmm}s:Sc/DoseDmm/OutputType                 = "DICOM"
 b:Sc/DoseDmm/DICOMOutput32BitsPerPixel  = "True"
 s:Sc/DoseDmm/OutputFile                 = "Dose_Dmm"
 s:Sc/DoseDmm/IfOutputFileAlreadyExists  = "Overwrite"
@@ -1080,7 +1150,7 @@ d:Ge/G4WaterPreinit/TransZ   = -{preinit_pos_cm:.2f} cm
 s:Sc/DoseDmm/Quantity                   = "DoseToMedium"
 sv:Sc/DoseDmm/Report                    = 1 "Sum"
 s:Sc/DoseDmm/Component                  = "DoseGrid"
-s:Sc/DoseDmm/OutputType                 = "DICOM"
+{ref_ct_dmm}s:Sc/DoseDmm/OutputType                 = "DICOM"
 b:Sc/DoseDmm/DICOMOutput32BitsPerPixel  = "True"
 s:Sc/DoseDmm/OutputFile                 = "Dose_Dmm"
 s:Sc/DoseDmm/IfOutputFileAlreadyExists  = "Overwrite"
@@ -1089,7 +1159,7 @@ b:Sc/DoseDmm/OutputToConsole            = "F"
 s:Sc/DoseDwm/Quantity                   = "DoseToWater"
 sv:Sc/DoseDwm/Report                    = 1 "Sum"
 s:Sc/DoseDwm/Component                  = "DoseGrid"
-s:Sc/DoseDwm/OutputType                 = "DICOM"
+{ref_ct_dwm}s:Sc/DoseDwm/OutputType                 = "DICOM"
 b:Sc/DoseDwm/DICOMOutput32BitsPerPixel  = "True"
 s:Sc/DoseDwm/OutputFile                 = "Dose_Dwm"
 s:Sc/DoseDwm/IfOutputFileAlreadyExists  = "Overwrite"
@@ -1199,6 +1269,8 @@ b:Ts/PauseBeforeQuit = "F"
         effective_physics_list=effective_physics_list,
         grid_center_mm=(float(gcx), float(gcy), float(gcz)),
         interseed_attenuation=bool(config.interseed_attenuation),
+        safeguard_warnings=tuple(safeguard_warnings),
+        entry_offset_mm=float(entry_offset),
     )
 
 

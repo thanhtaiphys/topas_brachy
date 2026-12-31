@@ -48,7 +48,7 @@ def _safe_extract_zip(zf: zipfile.ZipFile, dest_dir: Path) -> None:
 
 def download_files(include_eb_gui_ref: bool = False, include_penred_ref: bool = False) -> None:
     DEST.mkdir(parents=True, exist_ok=True)
-    req = urllib.request.Request(RECORD_URL, headers={"User-Agent": "topas-brachy/2.0.0"})
+    req = urllib.request.Request(RECORD_URL, headers={"User-Agent": "topas-brachy/2.0.1"})
     rec = json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
     by_name = {f["key"]: f for f in rec["files"]}
 
